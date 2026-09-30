@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raqur Glif Atlası</title>
+<style>
+:root {
+  --bg: #f6f5f1; --panel: #ffffff; --text: #1c1b18; --muted: #6b6860; --line: #dedbd2;
+  --ink: #1c1b18; --off: #ffffff; --mirror: #2f6fdb; --comp: #c2410c; --sel: #1c1b18;
+  --chip: #eeece6;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #131312; --panel: #1c1c1a; --text: #ecebe6; --muted: #9a978e; --line: #34332f;
+    --ink: #ecebe6; --off: #232321; --mirror: #6ea0ff; --comp: #fb923c; --sel: #ecebe6; --chip: #262624;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #131312; --panel: #1c1c1a; --text: #ecebe6; --muted: #9a978e; --line: #34332f;
+  --ink: #ecebe6; --off: #232321; --mirror: #6ea0ff; --comp: #fb923c; --sel: #ecebe6; --chip: #262624;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 28px; margin: 0 0 4px; letter-spacing: -0.01em; }
+.sub { color: var(--muted); margin: 0 0 24px; max-width: 70ch; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-bottom: 24px; }
+.stat { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.stat b { display: block; font-size: 22px; font-variant-numeric: tabular-nums; }
+.stat span { color: var(--muted); font-size: 12.5px; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; }
+.seg { display: inline-flex; background: var(--chip); border-radius: 8px; padding: 3px; flex-wrap: wrap; }
+.seg button, .chip { border: 0; background: transparent; color: var(--text); font: inherit; font-size: 13px; padding: 6px 10px; border-radius: 6px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--panel); box-shadow: 0 1px 2px rgb(0 0 0 / .12); }
+.chip { background: var(--chip); }
+.chip[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+input[type=search] { font: inherit; font-size: 13px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--text); width: 150px; }
+.legend { display: flex; flex-wrap: wrap; gap: 16px; color: var(--muted); font-size: 12.5px; margin-bottom: 16px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.layout { display: grid; grid-template-columns: 1fr 340px; gap: 20px; align-items: start; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 10px; }
+.card { background: var(--panel); border: 1.5px solid var(--line); border-radius: 10px; padding: 10px; cursor: pointer; text-align: left; color: inherit; font: inherit; position: relative; }
+.card:hover { border-color: var(--muted); }
+.card.sel { border-color: var(--sel); box-shadow: 0 0 0 1.5px var(--sel); }
+.card.rel-mirror { border-color: var(--mirror); box-shadow: 0 0 0 1.5px var(--mirror); }
+.card.rel-comp { border-color: var(--comp); box-shadow: 0 0 0 1.5px var(--comp); }
+.card.rel-mirror.rel-comp { box-shadow: 0 0 0 1.5px var(--mirror), 0 0 0 4px var(--comp); }
+.card .k { font-weight: 650; font-size: 13px; font-variant-numeric: tabular-nums; }
+.card .pair { display: flex; gap: 8px; margin: 8px 0 6px; }
+.card .meta { display: block; white-space: nowrap; font-size: 11.5px; color: var(--muted); line-height: 1.35; }
+.card .note-dot { position: absolute; top: 9px; right: 10px; width: 7px; height: 7px; border-radius: 50%; background: var(--text); }
+svg.g { display: block; }
+.detail { position: sticky; top: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.detail h2 { margin: 0 0 2px; font-size: 20px; }
+.detail .muted { color: var(--muted); font-size: 13px; }
+.detail h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 16px 0 8px; font-weight: 600; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; }
+.cap { font-size: 11px; color: var(--muted); text-align: center; margin-top: 3px; }
+.link { border: 0; background: none; padding: 0; font: inherit; cursor: pointer; color: inherit; text-align: center; }
+.link:hover svg { opacity: .8; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; font-size: 13px; }
+dt { color: var(--muted); }
+dd { margin: 0; }
+textarea { width: 100%; min-height: 64px; font: inherit; font-size: 13px; padding: 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); resize: vertical; }
+.actions { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.btn { border: 1px solid var(--line); background: var(--chip); color: var(--text); font: inherit; font-size: 12.5px; padding: 6px 10px; border-radius: 7px; cursor: pointer; }
+.empty { color: var(--muted); font-size: 13px; }
+.count { color: var(--muted); font-size: 13px; margin-left: auto; }
+footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .detail { position: static; order: -1; }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Raqur Glif Atlası</h1>
+  <p class="sub">Bir yüzün 8 dış hücresi <strong>kökü</strong>, merkez hücresi <strong>kipi</strong> taşır. Döndürmeye göre ayırt edilebilen 70 kök × 2 kip = 140 glif. Bir köke tıklayarak dört yönünü, ayna eşini ve tümleyenini görebilir, anlam notu bırakabilirsin.</p>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="controls">
+    <div class="seg" role="group" aria-label="Simetri">
+      <button data-orbit="all" aria-pressed="true">Tümü</button>
+      <button data-orbit="1" aria-pressed="false">Tam simetrik</button>
+      <button data-orbit="2" aria-pressed="false">Yarı simetrik</button>
+      <button data-orbit="4" aria-pressed="false">Dört yönlü</button>
+    </div>
+    <button class="chip" id="f-mirror" aria-pressed="false">Aynaya simetrik</button>
+    <button class="chip" id="f-self" aria-pressed="false">Öz-tümleyen</button>
+    <button class="chip" id="f-noted" aria-pressed="false">Notlu</button>
+    <input type="search" id="q" placeholder="K12 ya da not ara" aria-label="Ara">
+    <span class="count" id="count"></span>
+  </div>
+
+  <div class="legend">
+    <span><i style="background:var(--mirror)"></i>ayna eşi</span>
+    <span><i style="background:var(--comp)"></i>tümleyen (siyah↔beyaz)</span>
+    <span>Kesikli çerçeveli merkez = kip biti (m0 / m1)</span>
+  </div>
+
+  <div class="layout">
+    <div class="grid" id="grid"></div>
+    <aside class="detail" id="detail" aria-live="polite"><p class="empty">Bir kök seç.</p></aside>
+  </div>
+
+  <footer>Raqur v0.1 · Atlas <code>bun ref/atlas.ts</code> ile üretilir ve sayıları her üretimde yeniden doğrular. · Şartname CC BY-SA 4.0 · Kod GPL-3.0</footer>
+</div>
+
+<script>
+const DATA = /*__ATLAS__*/null;
+const roots = DATA.roots;
+const byK = Object.fromEntries(roots.map(r => [r.k, r]));
+const NOTE_KEY = "raqur-atlas-notes";
+let notes = {};
+try { notes = JSON.parse(localStorage.getItem(NOTE_KEY) || "{}") || {}; } catch { notes = {}; }
+const saveNotes = () => { try { localStorage.setItem(NOTE_KEY, JSON.stringify(notes)); } catch {} };
+
+const state = { orbit: "all", mirror: false, self: false, noted: false, q: "", sel: null };
+
+function glyph(bits, size = 44) {
+  const c = size / 3, pad = Math.max(1, size / 30), r = size / 16;
+  let s = `<svg class="g" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="glif ${bits}">`;
+  for (let i = 0; i < 9; i++) {
+    const x = (i % 3) * c + pad, y = Math.floor(i / 3) * c + pad, w = c - 2 * pad;
+    const on = (bits >> i) & 1;
+    const center = i === 4;
+    s += `<rect x="${x}" y="${y}" width="${w}" height="${w}" rx="${r}" fill="var(${on ? "--ink" : "--off"})" stroke="var(--line)" stroke-width="${on ? 0 : 1}"${center ? ` stroke-dasharray="${on ? "" : "2 2"}"` : ""}/>`;
+    if (center) s += `<rect x="${x - pad / 2}" y="${y - pad / 2}" width="${w + pad}" height="${w + pad}" rx="${r}" fill="none" stroke="var(--muted)" stroke-width="1" stroke-dasharray="2 2"/>`;
+  }
+  return s + "</svg>";
+}
+
+const orbitLabel = { 1: "tam simetrik", 2: "yarı simetrik", 4: "4 yön" };
+
+function renderStats() {
+  const s = DATA.summary;
+  const items = [
+    [s.roots, "kök"], [s.glyphs, "glif (× 2 kip)"],
+    [`${s.orbit[1]} / ${s.orbit[2]} / ${s.orbit[4]}`, "simetrik / yarı / 4 yön"],
+    [s.mirrorPairs, "ayna çifti"], [s.mirrorSymmetric, "aynaya simetrik"],
+    [s.complementPairs, "tümleyen çifti"], [s.selfComplement, "öz-tümleyen kök"],
+  ];
+  document.getElementById("stats").innerHTML = items.map(([b, t]) => `<div class="stat"><b>${b}</b><span>${t}</span></div>`).join("");
+}
+
+function visible(r) {
+  if (state.orbit !== "all" && String(r.orbit) !== state.orbit) return false;
+  if (state.mirror && r.mirror !== r.k) return false;
+  if (state.self && r.complement !== r.k) return false;
+  if (state.noted && !notes[r.k]) return false;
+  if (state.q) {
+    const q = state.q.toLowerCase();
+    if (!r.k.toLowerCase().includes(q) && !(notes[r.k] || "").toLowerCase().includes(q)) return false;
+  }
+  return true;
+}
+
+function renderGrid() {
+  const sel = state.sel && byK[state.sel];
+  const list = roots.filter(visible);
+  document.getElementById("count").textContent = `${list.length} / ${roots.length} kök`;
+  document.getElementById("grid").innerHTML = list.map(r => {
+    const cls = ["card"];
+    if (sel) {
+      if (r.k === sel.k) cls.push("sel");
+      if (r.k === sel.mirror && sel.mirror !== sel.k) cls.push("rel-mirror");
+      if (r.k === sel.complement && sel.complement !== sel.k) cls.push("rel-comp");
+    }
+    const mirror = r.mirror === r.k ? "ayna: kendisi" : `ayna: ${r.mirror}`;
+    const comp = r.complement === r.k ? "¬ kendisi" : `¬ ${r.complement}`;
+    return `<button class="${cls.join(" ")}" data-k="${r.k}" aria-label="${r.k}">
+      ${notes[r.k] ? '<span class="note-dot" title="not var"></span>' : ""}
+      <span class="k">${r.k}</span>
+      <span class="pair">${glyph(r.value)}${glyph(r.value | 16)}</span>
+      <span class="meta">${orbitLabel[r.orbit]} · ${r.black} siyah<br><span style="color:var(--mirror)">${mirror}</span><br><span style="color:var(--comp)">${comp}</span></span>
+    </button>`;
+  }).join("") || '<p class="empty">Bu filtreye uyan kök yok.</p>';
+}
+
+function renderDetail() {
+  const el = document.getElementById("detail");
+  const r = state.sel && byK[state.sel];
+  if (!r) { el.innerHTML = '<p class="empty">Bir kök seç.</p>'; return; }
+  const m = byK[r.mirror], c = byK[r.complement];
+  const uniq = [...new Set(r.rotations)];
+  el.innerHTML = `
+    <h2>${r.k}</h2>
+    <div class="muted">${orbitLabel[r.orbit]} · dış halkada ${r.black}/8 siyah · değer ${r.value}</div>
+    <h3>İki kip</h3>
+    <div class="row">
+      <div>${glyph(r.value, 84)}<div class="cap">m0</div></div>
+      <div>${glyph(r.value | 16, 84)}<div class="cap">m1</div></div>
+    </div>
+    <h3>Dört yön ${r.orbit < 4 ? `(${uniq.length} farklı)` : ""}</h3>
+    <div class="row">${r.rotations.map((v, i) => `<div>${glyph(v, 48)}<div class="cap">${i * 90}°</div></div>`).join("")}</div>
+    <h3>İlişkiler</h3>
+    <div class="row">
+      <button class="link" data-go="${m.k}">${glyph(m.value, 48)}<div class="cap" style="color:var(--mirror)">ayna · ${m.k === r.k ? "kendisi" : m.k}</div></button>
+      <button class="link" data-go="${c.k}">${glyph(c.value | 16, 48)}<div class="cap" style="color:var(--comp)">tümleyen · ${c.k === r.k ? "kendisi" : c.k}</div></button>
+    </div>
+    ${c.k === r.k ? '<p class="muted" style="margin:8px 0 0">Öz-tümleyen: siyah↔beyaz çevrilince aynı kök çıkar, yalnızca kip değişir. "Tümleyen = değil" kuralı bu kökte kip ile çakışır.</p>' : ""}
+    <h3>Anlam notu</h3>
+    <textarea id="note" placeholder="Bu kök ne anlatabilir?">${(notes[r.k] || "").replace(/</g, "&lt;")}</textarea>
+    <div class="actions">
+      <button class="btn" id="export">Notları JSON indir</button>
+      <button class="btn" id="copy">Notları kopyala</button>
+    </div>
+    <p class="muted" style="margin:8px 0 0;font-size:12px">Notlar yalnızca bu tarayıcıda saklanır.</p>`;
+  el.querySelector("#note").addEventListener("input", e => {
+    const v = e.target.value.trim();
+    if (v) notes[r.k] = v; else delete notes[r.k];
+    saveNotes();
+    const card = document.querySelector(`.card[data-k="${r.k}"]`);
+    if (card && !!card.querySelector(".note-dot") !== !!v) renderGrid();
+  });
+  el.querySelector("#export").onclick = () => {
+    const blob = new Blob([JSON.stringify(notes, null, 2)], { type: "application/json" });
+    const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: "raqur-notlar.json" });
+    a.click(); URL.revokeObjectURL(a.href);
+  };
+  el.querySelector("#copy").onclick = async (e) => {
+    try { await navigator.clipboard.writeText(JSON.stringify(notes, null, 2)); e.target.textContent = "Kopyalandı"; } catch { e.target.textContent = "Kopyalanamadı"; }
+  };
+}
+
+function select(k) {
+  state.sel = k; renderGrid(); renderDetail();
+  if (window.matchMedia("(max-width: 900px)").matches) document.getElementById("detail").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+document.getElementById("grid").addEventListener("click", e => { const b = e.target.closest(".card"); if (b) select(b.dataset.k); });
+document.getElementById("detail").addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) select(b.dataset.go); });
+document.querySelectorAll(".seg button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  state.orbit = b.dataset.orbit; renderGrid();
+});
+for (const [id, key] of [["f-mirror", "mirror"], ["f-self", "self"], ["f-noted", "noted"]]) {
+  const b = document.getElementById(id);
+  b.onclick = () => { state[key] = !state[key]; b.setAttribute("aria-pressed", state[key]); renderGrid(); };
+}
+document.getElementById("q").addEventListener("input", e => { state.q = e.target.value.trim(); renderGrid(); });
+
+renderStats(); renderGrid(); renderDetail();
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+# Runix: içeriği güncelle, kaydet, sağlıklıysa canlıya al, sonra yayımla
+F              # içerik yaz
+R              # commit
+?saglik:U      # sunucu sağlıklıysa deploy
+!yayinla       # git push — mühür, tersi yok

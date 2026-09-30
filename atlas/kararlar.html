@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raqur Sözlük Kararları</title>
+<style>
+:root {
+  --bg: #f6f5f1; --panel: #ffffff; --text: #1c1b18; --muted: #6b6860; --line: #dedbd2;
+  --ink: #1c1b18; --off: #ffffff; --chip: #eeece6; --rec: #15803d; --rec-bg: #e8f5ec;
+  --warn: #b45309; --warn-bg: #fdf3e2; --mirror: #2f6fdb; --comp: #c2410c; --pick: #1c1b18;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #131312; --panel: #1c1c1a; --text: #ecebe6; --muted: #9a978e; --line: #34332f;
+    --ink: #ecebe6; --off: #232321; --chip: #262624; --rec: #4ade80; --rec-bg: #15251b;
+    --warn: #fbbf24; --warn-bg: #2a2212; --mirror: #6ea0ff; --comp: #fb923c; --pick: #ecebe6;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #131312; --panel: #1c1c1a; --text: #ecebe6; --muted: #9a978e; --line: #34332f;
+  --ink: #ecebe6; --off: #232321; --chip: #262624; --rec: #4ade80; --rec-bg: #15251b;
+  --warn: #fbbf24; --warn-bg: #2a2212; --mirror: #6ea0ff; --comp: #fb923c; --pick: #ecebe6;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 32px 16px 80px; }
+h1 { font-size: 28px; margin: 0 0 6px; letter-spacing: -0.01em; }
+.sub { color: var(--muted); margin: 0 0 20px; max-width: 72ch; }
+nav.toc { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 28px; }
+nav.toc a { text-decoration: none; color: var(--text); background: var(--chip); padding: 5px 10px; border-radius: 7px; font-size: 13px; }
+nav.toc a .st { color: var(--muted); margin-left: 4px; }
+nav.toc a.done .st { color: var(--rec); }
+section.d { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; margin-bottom: 20px; scroll-margin-top: 16px; }
+.num { font-size: 12px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 600; }
+section.d h2 { margin: 2px 0 6px; font-size: 21px; }
+.why { color: var(--muted); margin: 0 0 16px; max-width: 75ch; }
+.opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; }
+label.opt { display: block; border: 1.5px solid var(--line); border-radius: 12px; padding: 14px; cursor: pointer; position: relative; background: var(--bg); }
+label.opt:hover { border-color: var(--muted); }
+label.opt:has(input:checked) { border-color: var(--pick); box-shadow: 0 0 0 1.5px var(--pick); background: var(--panel); }
+label.opt input { position: absolute; opacity: 0; pointer-events: none; }
+label.opt:has(input:focus-visible) { outline: 2px solid var(--mirror); outline-offset: 2px; }
+.opt-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.opt-head b { font-size: 15.5px; }
+.tag { font-size: 11.5px; font-weight: 600; padding: 2px 7px; border-radius: 99px; }
+.tag.rec { color: var(--rec); background: var(--rec-bg); }
+.ex { display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0 12px; align-items: flex-end; }
+.ex figure { margin: 0; text-align: center; }
+.ex figcaption { font-size: 11.5px; color: var(--muted); margin-top: 3px; max-width: 72px; line-height: 1.25; }
+.ex .op { align-self: center; color: var(--muted); font-size: 13px; }
+ul.pc { margin: 0; padding-left: 18px; font-size: 13.5px; }
+ul.pc li { margin: 2px 0; }
+ul.pc li.plus::marker { content: "+  "; color: var(--rec); font-weight: 700; }
+ul.pc li.minus::marker { content: "−  "; color: var(--comp); font-weight: 700; }
+.note { margin-top: 14px; }
+.note textarea { width: 100%; min-height: 44px; font: inherit; font-size: 13.5px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); resize: vertical; }
+.rec-why { margin-top: 12px; font-size: 13.5px; background: var(--rec-bg); border-radius: 8px; padding: 10px 12px; }
+.rec-why b { color: var(--rec); }
+.clash { background: var(--warn-bg); border-radius: 12px; padding: 16px 18px; margin-bottom: 20px; }
+.clash h2 { margin: 0 0 8px; font-size: 18px; color: var(--warn); }
+.clash ol { margin: 0; padding-left: 20px; font-size: 14px; }
+.clash li { margin: 6px 0; }
+.clash li.on { font-weight: 600; }
+.summary { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+.summary h2 { margin: 0 0 10px; font-size: 20px; }
+.summary table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.summary td { padding: 7px 6px; border-top: 1px solid var(--line); vertical-align: top; }
+.summary td:first-child { color: var(--muted); width: 42%; }
+.actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.btn { border: 1px solid var(--line); background: var(--chip); color: var(--text); font: inherit; font-size: 13.5px; padding: 8px 12px; border-radius: 8px; cursor: pointer; }
+.btn.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+.muted { color: var(--muted); font-size: 12.5px; }
+svg.g { display: block; }
+@media (max-width: 600px) { section.d { padding: 16px; } .opts { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Raqur Sözlük Kararları</h1>
+  <p class="sub">Sözcük seçmeden önce dilin beş temel kuralı. Her karar için seçenekleri gerçek gliflerle karşılaştır, birini seç, istersen not bırak. En altta seçimlerini JSON olarak indirip Faz 2 belgesine girdi yapabiliriz. Örnek sözcükler yalnızca kuralı göstermek içindir, sözlük değildir.</p>
+  <nav class="toc" id="toc"></nav>
+  <div id="decisions"></div>
+  <div class="clash" id="clash"></div>
+  <div class="summary" id="summary"></div>
+</div>
+
+<script>
+const DATA = {"summary":{"roots":70,"glyphs":140,"orbit":{"1":4,"2":6,"4":60},"mirrorSymmetric":32,"mirrorPairs":19,"selfComplement":6,"complementPairs":32},"roots":[{"k":"K01","value":0,"orbit":1,"black":0,"mirror":"K01","complement":"K04","rotations":[0,0,0,0],"glyphs":[0,16]},{"k":"K02","value":170,"orbit":1,"black":4,"mirror":"K02","complement":"K03","rotations":[170,170,170,170],"glyphs":[170,186]},{"k":"K03","value":325,"orbit":1,"black":4,"mirror":"K03","complement":"K02","rotations":[325,325,325,325],"glyphs":[325,341]},{"k":"K04","value":495,"orbit":1,"black":8,"mirror":"K04","complement":"K01","rotations":[495,495,495,495],"glyphs":[495,511]},{"k":"K05","value":40,"orbit":2,"black":2,"mirror":"K05","complement":"K10","rotations":[40,130,40,130],"glyphs":[40,56]},{"k":"K06","value":68,"orbit":2,"black":2,"mirror":"K06","complement":"K09","rotations":[68,257,68,257],"glyphs":[68,84]},{"k":"K07","value":108,"orbit":2,"black":4,"mirror":"K08","complement":"K07","rotations":[108,387,108,387],"glyphs":[108,124]},{"k":"K08","value":198,"orbit":2,"black":4,"mirror":"K07","complement":"K08","rotations":[198,297,198,297],"glyphs":[198,214]},{"k":"K09","value":238,"orbit":2,"black":6,"mirror":"K09","complement":"K06","rotations":[238,427,238,427],"glyphs":[238,254]},{"k":"K10","value":365,"orbit":2,"black":6,"mirror":"K10","complement":"K05","rotations":[365,455,365,455],"glyphs":[365,381]},{"k":"K11","value":1,"orbit":4,"black":1,"mirror":"K11","complement":"K69","rotations":[1,4,256,64],"glyphs":[1,17]},{"k":"K12","value":2,"orbit":4,"black":1,"mirror":"K12","complement":"K70","rotations":[2,32,128,8],"glyphs":[2,18]},{"k":"K13","value":3,"orbit":4,"black":2,"mirror":"K15","complement":"K63","rotations":[3,36,384,72],"glyphs":[3,19]},{"k":"K14","value":5,"orbit":4,"black":2,"mirror":"K14","complement":"K64","rotations":[5,260,320,65],"glyphs":[5,21]},{"k":"K15","value":6,"orbit":4,"black":2,"mirror":"K13","complement":"K65","rotations":[6,288,192,9],"glyphs":[6,22]},{"k":"K16","value":10,"orbit":4,"black":2,"mirror":"K16","complement":"K68","rotations":[10,34,160,136],"glyphs":[10,26]},{"k":"K17","value":12,"orbit":4,"black":2,"mirror":"K18","complement":"K67","rotations":[12,258,96,129],"glyphs":[12,28]},{"k":"K18","value":33,"orbit":4,"black":2,"mirror":"K17","complement":"K66","rotations":[33,132,264,66],"glyphs":[33,49]},{"k":"K19","value":7,"orbit":4,"black":3,"mirror":"K19","complement":"K49","rotations":[7,292,448,73],"glyphs":[7,23]},{"k":"K20","value":11,"orbit":4,"black":3,"mirror":"K20","complement":"K50","rotations":[11,38,416,200],"glyphs":[11,27]},{"k":"K21","value":13,"orbit":4,"black":3,"mirror":"K24","complement":"K55","rotations":[13,262,352,193],"glyphs":[13,29]},{"k":"K22","value":14,"orbit":4,"black":3,"mirror":"K23","complement":"K59","rotations":[14,290,224,137],"glyphs":[14,30]},{"k":"K23","value":35,"orbit":4,"black":3,"mirror":"K22","complement":"K51","rotations":[35,164,392,74],"glyphs":[35,51]},{"k":"K24","value":37,"orbit":4,"black":3,"mirror":"K21","complement":"K52","rotations":[37,388,328,67],"glyphs":[37,53]},{"k":"K25","value":41,"orbit":4,"black":3,"mirror":"K27","complement":"K58","rotations":[41,134,296,194],"glyphs":[41,57]},{"k":"K26","value":42,"orbit":4,"black":3,"mirror":"K26","complement":"K62","rotations":[42,162,168,138],"glyphs":[42,58]},{"k":"K27","value":44,"orbit":4,"black":3,"mirror":"K25","complement":"K53","rotations":[44,386,104,131],"glyphs":[44,60]},{"k":"K28","value":69,"orbit":4,"black":3,"mirror":"K28","complement":"K56","rotations":[69,261,324,321],"glyphs":[69,85]},{"k":"K29","value":70,"orbit":4,"black":3,"mirror":"K30","complement":"K60","rotations":[70,289,196,265],"glyphs":[70,86]},{"k":"K30","value":76,"orbit":4,"black":3,"mirror":"K29","complement":"K54","rotations":[76,259,100,385],"glyphs":[76,92]},{"k":"K31","value":97,"orbit":4,"black":3,"mirror":"K31","complement":"K57","rotations":[97,133,268,322],"glyphs":[97,113]},{"k":"K32","value":98,"orbit":4,"black":3,"mirror":"K32","complement":"K61","rotations":[98,161,140,266],"glyphs":[98,114]},{"k":"K33","value":15,"orbit":4,"black":4,"mirror":"K34","complement":"K33","rotations":[15,294,480,201],"glyphs":[15,31]},{"k":"K34","value":39,"orbit":4,"black":4,"mirror":"K33","complement":"K34","rotations":[39,420,456,75],"glyphs":[39,55]},{"k":"K35","value":43,"orbit":4,"black":4,"mirror":"K37","complement":"K38","rotations":[43,166,424,202],"glyphs":[43,59]},{"k":"K36","value":45,"orbit":4,"black":4,"mirror":"K36","complement":"K44","rotations":[45,390,360,195],"glyphs":[45,61]},{"k":"K37","value":46,"orbit":4,"black":4,"mirror":"K35","complement":"K39","rotations":[46,418,232,139],"glyphs":[46,62]},{"k":"K38","value":71,"orbit":4,"black":4,"mirror":"K39","complement":"K35","rotations":[71,293,452,329],"glyphs":[71,87]},{"k":"K39","value":77,"orbit":4,"black":4,"mirror":"K38","complement":"K37","rotations":[77,263,356,449],"glyphs":[77,93]},{"k":"K40","value":78,"orbit":4,"black":4,"mirror":"K40","complement":"K43","rotations":[78,291,228,393],"glyphs":[78,94]},{"k":"K41","value":99,"orbit":4,"black":4,"mirror":"K46","complement":"K41","rotations":[99,165,396,330],"glyphs":[99,115]},{"k":"K42","value":101,"orbit":4,"black":4,"mirror":"K48","complement":"K45","rotations":[101,389,332,323],"glyphs":[101,117]},{"k":"K43","value":102,"orbit":4,"black":4,"mirror":"K43","complement":"K40","rotations":[102,417,204,267],"glyphs":[102,118]},{"k":"K44","value":105,"orbit":4,"black":4,"mirror":"K44","complement":"K36","rotations":[105,135,300,450],"glyphs":[105,121]},{"k":"K45","value":106,"orbit":4,"black":4,"mirror":"K47","complement":"K42","rotations":[106,163,172,394],"glyphs":[106,122]},{"k":"K46","value":141,"orbit":4,"black":4,"mirror":"K41","complement":"K46","rotations":[141,270,354,225],"glyphs":[141,157]},{"k":"K47","value":142,"orbit":4,"black":4,"mirror":"K45","complement":"K48","rotations":[142,298,226,169],"glyphs":[142,158]},{"k":"K48","value":197,"orbit":4,"black":4,"mirror":"K42","complement":"K47","rotations":[197,269,326,353],"glyphs":[197,213]},{"k":"K49","value":47,"orbit":4,"black":5,"mirror":"K49","complement":"K19","rotations":[47,422,488,203],"glyphs":[47,63]},{"k":"K50","value":79,"orbit":4,"black":5,"mirror":"K50","complement":"K20","rotations":[79,295,484,457],"glyphs":[79,95]},{"k":"K51","value":103,"orbit":4,"black":5,"mirror":"K59","complement":"K23","rotations":[103,421,460,331],"glyphs":[103,119]},{"k":"K52","value":107,"orbit":4,"black":5,"mirror":"K55","complement":"K24","rotations":[107,167,428,458],"glyphs":[107,123]},{"k":"K53","value":109,"orbit":4,"black":5,"mirror":"K58","complement":"K27","rotations":[109,391,364,451],"glyphs":[109,125]},{"k":"K54","value":110,"orbit":4,"black":5,"mirror":"K60","complement":"K30","rotations":[110,419,236,395],"glyphs":[110,126]},{"k":"K55","value":143,"orbit":4,"black":5,"mirror":"K52","complement":"K21","rotations":[143,302,482,233],"glyphs":[143,159]},{"k":"K56","value":171,"orbit":4,"black":5,"mirror":"K56","complement":"K28","rotations":[171,174,426,234],"glyphs":[171,187]},{"k":"K57","value":173,"orbit":4,"black":5,"mirror":"K57","complement":"K31","rotations":[173,398,362,227],"glyphs":[173,189]},{"k":"K58","value":199,"orbit":4,"black":5,"mirror":"K53","complement":"K25","rotations":[199,301,454,361],"glyphs":[199,215]},{"k":"K59","value":205,"orbit":4,"black":5,"mirror":"K51","complement":"K22","rotations":[205,271,358,481],"glyphs":[205,221]},{"k":"K60","value":206,"orbit":4,"black":5,"mirror":"K54","complement":"K29","rotations":[206,299,230,425],"glyphs":[206,222]},{"k":"K61","value":229,"orbit":4,"black":5,"mirror":"K61","complement":"K32","rotations":[229,397,334,355],"glyphs":[229,245]},{"k":"K62","value":327,"orbit":4,"black":5,"mirror":"K62","complement":"K26","rotations":[327,357,453,333],"glyphs":[327,343]},{"k":"K63","value":111,"orbit":4,"black":6,"mirror":"K65","complement":"K13","rotations":[111,423,492,459],"glyphs":[111,127]},{"k":"K64","value":175,"orbit":4,"black":6,"mirror":"K64","complement":"K14","rotations":[175,430,490,235],"glyphs":[175,191]},{"k":"K65","value":207,"orbit":4,"black":6,"mirror":"K63","complement":"K15","rotations":[207,303,486,489],"glyphs":[207,223]},{"k":"K66","value":231,"orbit":4,"black":6,"mirror":"K67","complement":"K18","rotations":[231,429,462,363],"glyphs":[231,247]},{"k":"K67","value":237,"orbit":4,"black":6,"mirror":"K66","complement":"K17","rotations":[237,399,366,483],"glyphs":[237,253]},{"k":"K68","value":335,"orbit":4,"black":6,"mirror":"K68","complement":"K16","rotations":[335,359,485,461],"glyphs":[335,351]},{"k":"K69","value":239,"orbit":4,"black":7,"mirror":"K69","complement":"K11","rotations":[239,431,494,491],"glyphs":[239,255]},{"k":"K70","value":367,"orbit":4,"black":7,"mirror":"K70","complement":"K12","rotations":[367,487,493,463],"glyphs":[367,383]}]};
+const R = Object.fromEntries(DATA.roots.map(r => [r.k, r]));
+const RING = 511 & ~16;
+
+// --- Glif işlemleri (SPEC §3 ile aynı) ---
+const rot = g => { let o = 0; for (let i = 0; i < 9; i++) if (g >> i & 1) { const r = i / 3 | 0, c = i % 3; o |= 1 << (c * 3 + (2 - r)); } return o; };
+const rotN = (g, n) => { for (let i = 0; i < n; i++) g = rot(g); return g; };
+const mir = g => { let o = 0; for (let i = 0; i < 9; i++) if (g >> i & 1) { const r = i / 3 | 0, c = i % 3; o |= 1 << (r * 3 + (2 - c)); } return o; };
+const setM = (g, m) => m ? g | 16 : g & ~16;
+const G = (k, { r = 0, m = 0 } = {}) => setM(rotN(R[k].value, r), m);
+
+function glyph(bits, size = 48) {
+  const c = size / 3, pad = Math.max(1, size / 30), rr = size / 16;
+  let s = `<svg class="g" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true">`;
+  for (let i = 0; i < 9; i++) {
+    const x = (i % 3) * c + pad, y = Math.floor(i / 3) * c + pad, w = c - 2 * pad, on = (bits >> i) & 1;
+    s += `<rect x="${x}" y="${y}" width="${w}" height="${w}" rx="${rr}" fill="var(${on ? "--ink" : "--off"})" stroke="var(--line)" stroke-width="${on ? 0 : 1}"/>`;
+    if (i === 4) s += `<rect x="${x - pad / 2}" y="${y - pad / 2}" width="${w + pad}" height="${w + pad}" rx="${rr}" fill="none" stroke="var(--muted)" stroke-dasharray="2 2"/>`;
+  }
+  return s + "</svg>";
+}
+// Örnek dizisi: [bits, etiket] ya da "→" gibi işleç metni
+const ex = items => `<div class="ex">${items.map(it => typeof it === "string"
+  ? `<span class="op">${it}</span>`
+  : `<figure>${glyph(it[0], it[2] || 48)}<figcaption>${it[1]}</figcaption></figure>`).join("")}</div>`;
+const pc = (plus, minus) => `<ul class="pc">${plus.map(p => `<li class="plus">${p}</li>`).join("")}${minus.map(p => `<li class="minus">${p}</li>`).join("")}</ul>`;
+
+// --- Kararlar ---
+const SELF = DATA.roots.filter(r => r.complement === r.k);
+const D = [
+  {
+    id: "merkez", title: "Merkez kare ne anlatır?",
+    why: "Küp üzerinde merkez kare hiçbir hamleyle yer değiştirmez ve programın başlığıdır (SPEC §4.1). Glif düzeyinde de her kökün iki biçimi vardır: merkez beyaz (m0) ve merkez siyah (m1).",
+    opts: [
+      { id: "kip", t: "Kip: m0 = kavram, m1 = eylem", rec: true,
+        ex: () => ex([[G("K21"), "m0 · yazı"], [G("K21", { m: 1 }), "m1 · yaz"], "·", [G("K26"), "m0 · yön"], [G("K26", { m: 1 }), "m1 · yönel"]]),
+        pc: pc(["Her kök düzenli olarak ikiye katlanır: 70 kök → 140 sözcük", "Küpte merkez sabit olduğundan bir yüzün isim mi fiil mi olduğu program boyunca değişmez: cümle iskeleti sağlam kalır", "Öğrenmesi kolay: tek bir kural"],
+                ["Her kavramın bir eylem karşılığı olmayabilir; bazı m1 hücreleri boş kalır"]) },
+      { id: "serbest", t: "Serbest: 140 bağımsız glif",
+        ex: () => ex([[G("K21"), "m0 · ağaç"], [G("K21", { m: 1 }), "m1 · hız"]]),
+        pc: pc(["En geniş özgürlük: her glif ayrı bir sözcük"],
+                ["Küp başlığıyla çelişir: merkez küpte başlık bitidir, sözcüğün parçası olamaz", "İki biçim arasında görsel ilişki anlam taşımaz; ezberlemek zorlaşır"]) },
+      { id: "vurgu", t: "Tavır: m1 = soru / emir",
+        ex: () => ex([[G("K21"), "m0 · yaz"], [G("K21", { m: 1 }), "m1 · yaz?"]]),
+        pc: pc(["Tek bitle cümle tavrı: bildirme ↔ soru"],
+                ["Tavır genelde cümleye aittir, her sözcüğe değil; aynı bilgi 6 kez tekrarlanır"]) },
+    ],
+    recWhy: "Kip seçeneği, merkezin küpteki sabit rolüyle birebir örtüşüyor ve tek bir kuralla sözcük sayısını ikiye katlıyor.",
+  },
+  {
+    id: "yon", title: "Glifin yönü ne anlatır?",
+    why: "60 kökün dört farklı yönü, 6 kökün iki yönü var, 4 kök ise simetrik. Yön anlam taşırsa daha çok bilgi sığar ama okurken yönü bilmek gerekir.",
+    opts: [
+      { id: "anlamsiz", t: "Anlamsız: glif her yönden aynı okunur",
+        ex: () => ex([[G("K21", { m: 1 }), "yaz"], [G("K21", { r: 1, m: 1 }), "yaz"], [G("K21", { r: 2, m: 1 }), "yaz"], [G("K21", { r: 3, m: 1 }), "yaz"]]),
+        pc: pc(["Kamerayla, elle çizimde ya da ters tutulan küpte hatasız okunur", "En basit kural"],
+                ["Asimetrik köklerdeki bilginin 3/4'ü kullanılmaz", "Hamleler sözcüğü döndürür ama bu hiçbir anlam taşımaz"]) },
+      { id: "cekim", t: "Çekim: yön = zaman ya da kip eki", rec: true,
+        ex: () => ex([[G("K21", { m: 1 }), "0° · yaz"], [G("K21", { r: 1, m: 1 }), "90° · yazdı"], [G("K21", { r: 2, m: 1 }), "180° · yazacak"], [G("K21", { r: 3, m: 1 }), "270° · yaz!"]]),
+        pc: pc(["<b>Hamle = çekim:</b> <code>U</code> hamlesi U yüzündeki glifi tam 90° döndürür (kodla doğrulandı). Yani <code>U</code> o yüzdeki sözcüğün zamanını ilerletir", "Yön bilinmediğinde kök yine doğru okunur; yalnızca çekim kaybolur, <i>yanlış sözcük</i> okunmaz", "Asimetrik köklerde 4 kat bilgi"],
+                ["Simetrik ve yarı simetrik kökler (10 kök) çekimlenemez; bunlara işleç gibi çekimsiz sözcükler verilmeli", "Yan yüzlerde hamleler kenar hücreleri karıştırır; çekim yalnızca çevrilen yüzün kendi glifinde temizdir"]) },
+      { id: "rol", t: "Rol: yön = cümledeki görev (özne, nesne…)",
+        ex: () => ex([[G("K21"), "0° · yazı (özne)"], [G("K21", { r: 1 }), "90° · yazıyı (nesne)"], [G("K21", { r: 2 }), "180° · yazıyla"], [G("K21", { r: 3 }), "270° · yazıya"]]),
+        pc: pc(["Sözcük sırasından bağımsız cümle kurulabilir: hal ekleri gibi"],
+                ["Zaman için başka bir yol gerekir", "Hamle yan etkisi olarak cümlenin anlamını bozar: özne bir anda nesne olur"]) },
+    ],
+    recWhy: "Çekim seçeneği, küp mekaniğine anlam kazandıran tek seçenek: bir yüzü çevirmek o yüzdeki sözcüğü çekimliyor. Yön bilinmezse okuma bozulmuyor, sadece çekim düşüyor.",
+  },
+  {
+    id: "olumsuz", title: "Olumsuzluk ve karşıtlık nasıl gösterilir?",
+    why: "İki doğal dönüşüm var: siyah↔beyaz çevirme (tümleyen) ve ayna. Önceki önerimi düzeltiyorum: <b>tüm glifi</b> çevirmek merkez kareyi de çevirir ve \"gir\" (eylem) olumsuzlanınca bir kavrama dönüşür. Çevirme yalnızca <b>8 dış hücreye</b> uygulanmalı.",
+    opts: [
+      { id: "tumleyen", t: "Dış halka tümleyeni = değil, ayna = karşı yön", rec: true,
+        ex: () => { const g = G("K21", { m: 1 }); return ex([[g, "gir"], "¬", [g ^ RING, "girme"], "·", [mir(g), "çık (ayna)"], "·", [G("K21", { m: 1 }) ^ 511, "✗ tüm glif: kip bozulur"]]); },
+        pc: pc(["Dış halkada 32 temiz tümleyen çifti; kip korunur", "19 ayna çifti yön karşıtlıklarına ayrılır: gir/çık, ver/al", "Görsel olarak çok belirgin: \"değil\" tam tersi görünür"],
+                ["6 öz-tümleyen kökün ayrı bir \"değil\"i yok (bkz. karar 4)", "32 kök aynaya simetrik; bunların yön karşıtı yok, olması gerekmeyen sözcüklere verilmeli"]) },
+      { id: "ayna", t: "Ayna = değil, tümleyen = karşıt anlam",
+        ex: () => { const g = G("K21", { m: 1 }); return ex([[g, "gir"], "¬", [mir(g), "girme"], "·", [g ^ RING, "çık"]]); },
+        pc: pc(["Ayna görüntüsü \"yansıma, inkâr\" sezgisine uyar"],
+                ["Yalnızca 19 kök çifti var; 32 kök aynaya simetrik olduğundan olumsuzlanamaz", "Ayna ile 90° döndürme karışabilir; yön kuralıyla çakışır"]) },
+      { id: "sozcuk", t: "Ayrı bir \"değil\" sözcüğü",
+        ex: () => ex([[G("K02"), "değil"], "+", [G("K21", { m: 1 }), "gir"]]),
+        pc: pc(["Doğal dillerdeki gibi basit; her sözcük olumsuzlanabilir", "Tümleyen ve ayna başka anlamlar için serbest kalır"],
+                ["Bir yüz harcanır: 6 yüzlük cümlede pahalı", "Glif sisteminin görsel zarafetini kullanmaz"]) },
+    ],
+    recWhy: "Tümleyen en çok kökü kapsıyor (64 kök) ve kip bozulmuyor. Ayna, doğası gereği yön bildiren bir dönüşüm olduğu için yön karşıtlıklarına çok uygun.",
+  },
+  {
+    id: "oz", title: "6 öz-tümleyen kök ne işe yarar?",
+    why: "Bu köklerde siyah↔beyaz çevirme aynı kökün başka bir yönünü verir. Yani \"değil X\" yine X gibi görünür. Karar 3'te tümleyen seçilirse bunlara özel bir rol gerekir.",
+    opts: [
+      { id: "karsit", t: "Kendi karşıtını içeren kavramlar", rec: true,
+        ex: () => ex(SELF.map((r, i) => [G(r.k), `${r.k} · ${["denge", "sınır", "geçiş", "döngü", "eşik", "ayna"][i]}`])),
+        pc: pc(["Anlam ve biçim örtüşür: dengenin tersi de bir dengedir", "Felsefi olarak Wise-Tech ve C3 çizgisiyle uyumlu"],
+                ["Bu kavramları seçmek yoruma dayalı"]) },
+      { id: "yapi", t: "Yapısal işaretler: cümle başı, sonu, soru, alıntı…",
+        ex: () => ex(SELF.map((r, i) => [G(r.k), `${r.k} · ${["başla", "bitir", "soru", "alıntı", "ayraç", "bağla"][i]}`])),
+        pc: pc(["İşaretlerin olumsuzlanması zaten gerekmez; kusur ortadan kalkar"],
+                ["6 yüzlük cümlede işaretler değerli yer kaplar"]) },
+      { id: "ayrilmis", t: "Şimdilik ayrılmış (kullanılmaz)",
+        ex: () => ex(SELF.map(r => [G(r.k), r.k])),
+        pc: pc(["Karar ertelenir, sonradan hata düzeltilmez"],
+                ["Alfabenin %9'u boşta kalır"]) },
+    ],
+    recWhy: "\"Kendi karşıtını içeren kavramlar\" seçeneği sistemin bir kusurunu anlamlı bir özelliğe çeviriyor. Yapısal işaretler ise gerekirse simetrik köklerden karşılanabilir.",
+  },
+  {
+    id: "ikon", title: "Glif anlamına benzemeli mi?",
+    why: "3×3 ızgarada çok az şekil gerçekten bir şeye benzer: çizgi, köşe, çerçeve, ok. Ok örneği bir çakışmayı gösteriyor: ↑ ile ↓ aynı kökün iki yönü. Yön = çekim seçilirse oklar yön anlatamaz.",
+    opts: [
+      { id: "ikonik", t: "İkonik: her glif anlamına benzesin",
+        ex: () => ex([[G("K19"), "K19 · üst / sınır"], [G("K04"), "K04 · bütün"], [G("K01"), "K01 · hiç"], [G("K26"), "K26 · ↑ yön"], [G("K26", { r: 2 }), "K26 · ↓ aynı kök!"]]),
+        pc: pc(["Öğrenmesi en kolay; ilk bakışta tahmin edilebilir"],
+                ["70 kökün çoğu hiçbir şeye benzemiyor; kural yetmez", "Oklar yön kuralıyla çakışır: ↑ ve ↓ aynı kök"]) },
+      { id: "soyut", t: "Soyut: anlam yalnızca kurallardan gelir",
+        ex: () => ex([[G("K19"), "K19 · (herhangi)"], [G("K49"), "K49 · ¬K19"]]),
+        pc: pc(["Tamamen tutarlı; bütün kökler eşit"],
+                ["Ezberlemek zor; insan için soğuk"]) },
+      { id: "karma", t: "Karma: çekirdek ikonik, gerisi kurallı", rec: true,
+        ex: () => ex([[G("K01"), "hiç"], [G("K04"), "hep"], [G("K19"), "sınır"], "·", [G("K21", { m: 1 }), "yaz (kurallı)"]]),
+        pc: pc(["Açık ikonik fırsatlar (boş/dolu, çizgi, çerçeve) kullanılır, geri kalanı zorlanmaz", "Yön anlatan sözcükler ok yerine ayna çiftlerine verilir; çakışma kalkar"],
+                ["İki farklı mantık bir arada; hangi kökün ikonik olduğu belgelenmeli"]) },
+    ],
+    recWhy: "Karma seçenek, gerçek ikonik şekilleri kullanırken sahte benzerlikler uydurmaya zorlamıyor.",
+  },
+];
+
+// --- Durum (yalnızca bu tarayıcıda) ---
+const KEY = "raqur-kararlar";
+let st = {};
+try { st = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch { st = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} };
+
+function render() {
+  document.getElementById("decisions").innerHTML = D.map((d, i) => `
+    <section class="d" id="${d.id}">
+      <div class="num">Karar ${i + 1} / ${D.length}</div>
+      <h2>${d.title}</h2>
+      <p class="why">${d.why}</p>
+      <div class="opts" role="radiogroup" aria-label="${d.title}">
+        ${d.opts.map(o => `
+          <label class="opt">
+            <input type="radio" name="${d.id}" value="${o.id}" ${st[d.id]?.pick === o.id ? "checked" : ""}>
+            <div class="opt-head"><b>${o.t}</b>${o.rec ? '<span class="tag rec">Öneri</span>' : ""}</div>
+            ${o.ex()}
+            ${o.pc}
+          </label>`).join("")}
+      </div>
+      <div class="rec-why"><b>Neden öneriyorum:</b> ${d.recWhy}</div>
+      <div class="note"><textarea data-note="${d.id}" placeholder="Not (isteğe bağlı)">${(st[d.id]?.note || "").replace(/</g, "&lt;")}</textarea></div>
+    </section>`).join("");
+  refresh();
+}
+
+function refresh() {
+  document.getElementById("toc").innerHTML = D.map((d, i) => {
+    const o = d.opts.find(o => o.id === st[d.id]?.pick);
+    return `<a href="#${d.id}" class="${o ? "done" : ""}">${i + 1}. ${d.title.replace(/\?$/, "")}<span class="st">${o ? "✓" : "·"}</span></a>`;
+  }).join("");
+
+  const p = id => st[id]?.pick;
+  const clashes = [
+    [p("merkez") === "kip" && p("olumsuz") === "tumleyen", "Kip + tümleyen: olumsuzluk yalnızca 8 dış hücreye uygulanmalı. Tüm glifi çevirmek kipi de çevirir."],
+    [p("olumsuz") === "tumleyen" && !p("oz"), "Tümleyen seçildi: 6 öz-tümleyen kök için karar 4 gerekli."],
+    [p("yon") === "cekim" && p("ikon") === "ikonik", "Çekim + ikonik: ↑ ve ↓ aynı kökün iki yönü. Oklar yön anlatırsa zamanla çakışır."],
+    [p("yon") === "cekim", "Çekim: çekimlenemeyen 10 simetrik/yarı simetrik kök çekimsiz sözcüklere (işleçler, bağlaçlar) verilmeli."],
+    [p("yon") === "rol", "Rol: bir yüz çevrildiğinde o yüzdeki sözcüğün cümledeki görevi değişir. Hamleler cümleyi yeniden kurar."],
+    [p("olumsuz") === "ayna" && p("yon") !== "anlamsiz" && p("yon"), "Ayna = değil + anlamlı yön: ayna görüntüsü ile 90° döndürme bazı köklerde karışabilir."],
+  ].filter(([on]) => on);
+  document.getElementById("clash").innerHTML = `<h2>Seçimlerin birbirine etkisi</h2>` + (clashes.length
+    ? `<ol>${clashes.map(([, t]) => `<li>${t}</li>`).join("")}</ol>`
+    : `<p class="muted" style="margin:0">Seçim yaptıkça kararların birbirine etkisi burada görünür.</p>`);
+
+  const n = D.filter(d => p(d.id)).length;
+  document.getElementById("summary").innerHTML = `
+    <h2>Özet (${n}/${D.length})</h2>
+    <table>${D.map((d, i) => {
+      const o = d.opts.find(o => o.id === p(d.id));
+      return `<tr><td>${i + 1}. ${d.title}</td><td>${o ? `<b>${o.t}</b>${o.rec ? "" : ' <span class="muted">(öneriden farklı)</span>'}` : '<span class="muted">seçilmedi</span>'}${st[d.id]?.note ? `<br><span class="muted">${st[d.id].note.replace(/</g, "&lt;")}</span>` : ""}</td></tr>`;
+    }).join("")}</table>
+    <div class="actions">
+      <button class="btn primary" id="dl">Kararları JSON indir</button>
+      <button class="btn" id="cp">Kopyala</button>
+      <button class="btn" id="allrec">Tüm önerileri seç</button>
+    </div>
+    <p class="muted" style="margin:10px 0 0">Seçimler yalnızca bu tarayıcıda saklanır. JSON'u bana verdiğinde Faz 2 belgesini (LEXICON_PRINCIPLES.md) buna göre yazarım.</p>`;
+  document.getElementById("dl").onclick = () => {
+    const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([JSON.stringify(exportData(), null, 2)], { type: "application/json" })), download: "raqur-kararlar.json" });
+    a.click(); URL.revokeObjectURL(a.href);
+  };
+  document.getElementById("cp").onclick = async e => {
+    try { await navigator.clipboard.writeText(JSON.stringify(exportData(), null, 2)); e.target.textContent = "Kopyalandı"; } catch { e.target.textContent = "Kopyalanamadı"; }
+  };
+  document.getElementById("allrec").onclick = () => {
+    for (const d of D) st[d.id] = { ...st[d.id], pick: d.opts.find(o => o.rec).id };
+    save(); render();
+  };
+}
+
+const exportData = () => ({
+  raqur: "0.1.0", kararlar: Object.fromEntries(D.map(d => {
+    const o = d.opts.find(o => o.id === st[d.id]?.pick);
+    return [d.id, { soru: d.title, secim: o?.id ?? null, baslik: o?.t ?? null, oneri: d.opts.find(o => o.rec).id, not: st[d.id]?.note || "" }];
+  })),
+});
+
+document.addEventListener("change", e => {
+  if (e.target.type === "radio") { st[e.target.name] = { ...st[e.target.name], pick: e.target.value }; save(); refresh(); }
+});
+document.addEventListener("input", e => {
+  const id = e.target.dataset?.note; if (!id) return;
+  st[id] = { ...st[id], note: e.target.value.trim() }; save(); refresh();
+});
+render();
+</script>
+</body>
+</html>
