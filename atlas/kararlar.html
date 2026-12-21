@@ -78,7 +78,7 @@ svg.g { display: block; }
 <body>
 <div class="wrap">
   <h1>Raqur Sözlük Kararları (taslak)</h1>
-  <p class="sub">Sözlük yazılmadan önce verilmesi gereken beş karar. <strong>Hiçbiri henüz kesinleşmedi;</strong> “Öneri” etiketi yalnızca taslaktaki eğilimi gösterir. Seçenekleri gerçek gliflerle karşılaştırabilir, seçimini JSON olarak indirip <a href="https://github.com/iskenderunic/raqur/issues" style="color:inherit">GitHub</a>'da paylaşabilirsin. Örnek sözcükler yalnızca kuralı göstermek içindir, sözlük değildir.</p>
+  <p class="sub">Sözlüğün beş kuralı. <strong>Kararlar 21 Aralık 2026'da verildi;</strong> “Karar” etiketi seçilen kuralı gösterir. Seçenekleri gerçek gliflerle karşılaştırabilir, seçimini JSON olarak indirip <a href="https://github.com/iskenderunic/raqur/issues" style="color:inherit">GitHub</a>'da paylaşabilirsin. Örnek sözcükler yalnızca kuralı göstermek içindir, sözlük değildir.</p>
   <nav class="toc" id="toc"></nav>
   <div id="decisions"></div>
   <div class="clash" id="clash"></div>
@@ -122,7 +122,7 @@ const D = [
     opts: [
       { id: "kip", t: "Kip: m0 = kavram, m1 = eylem", rec: true,
         ex: () => ex([[G("K21"), "m0 · yazı"], [G("K21", { m: 1 }), "m1 · yaz"], "·", [G("K26"), "m0 · yön"], [G("K26", { m: 1 }), "m1 · yönel"]]),
-        pc: pc(["Her kök düzenli olarak ikiye katlanır: 70 kök → 140 sözcük", "Küpte merkez sabit olduğundan bir yüzün isim mi fiil mi olduğu program boyunca değişmez: cümle iskeleti sağlam kalır", "Öğrenmesi kolay: tek bir kural"],
+        pc: pc(["Her kök düzenli olarak ikiye katlanır: her sözcüğün kavram ve eylem hali olur", "Küpte merkez sabit olduğundan bir yüzün isim mi fiil mi olduğu program boyunca değişmez: cümle iskeleti sağlam kalır", "Öğrenmesi kolay: tek bir kural"],
                 ["Her kavramın bir eylem karşılığı olmayabilir; bazı m1 hücreleri boş kalır"]) },
       { id: "serbest", t: "Serbest: 140 bağımsız glif",
         ex: () => ex([[G("K21"), "m0 · ağaç"], [G("K21", { m: 1 }), "m1 · hız"]]),
@@ -133,7 +133,7 @@ const D = [
         pc: pc(["Tek bitle cümle tavrı: bildirme ↔ soru"],
                 ["Tavır genelde cümleye aittir, her sözcüğe değil; aynı bilgi 6 kez tekrarlanır"]) },
     ],
-    recWhy: "Kip seçeneği, merkezin küpteki sabit rolüyle birebir örtüşüyor ve tek bir kuralla sözcük sayısını ikiye katlıyor.",
+    recWhy: "Kip seçeneği, merkezin küpteki sabit rolüyle birebir örtüşüyor ve tek bir kuralla her sözcüğe iki kip veriyor.",
   },
   {
     id: "yon", title: "Glifin yönü ne anlatır?",
@@ -177,11 +177,11 @@ const D = [
     id: "oz", title: "6 öz-tümleyen kök ne işe yarar?",
     why: "Bu köklerde siyah↔beyaz çevirme aynı kökün başka bir yönünü verir. Yani \"değil X\" yine X gibi görünür. Karar 3'te tümleyen seçilirse bunlara özel bir rol gerekir.",
     opts: [
-      { id: "karsit", t: "Kendi karşıtını içeren kavramlar", rec: true,
+      { id: "karsit", t: "Kendi karşıtını içeren kavramlar",
         ex: () => ex(SELF.map((r, i) => [G(r.k), `${r.k} · ${["denge", "sınır", "geçiş", "döngü", "eşik", "ayna"][i]}`])),
         pc: pc(["Anlam ve biçim örtüşür: dengenin tersi de bir dengedir", "Bir istisna, ayrı bir kural gerektirmeden anlam kazanır"],
                 ["Bu kavramları seçmek yoruma dayalı"]) },
-      { id: "yapi", t: "Yapısal işaretler: cümle başı, sonu, soru, alıntı…",
+      { id: "yapi", t: "Yapısal işaretler: cümle başı, sonu, soru, alıntı…", rec: true,
         ex: () => ex(SELF.map((r, i) => [G(r.k), `${r.k} · ${["başla", "bitir", "soru", "alıntı", "ayraç", "bağla"][i]}`])),
         pc: pc(["İşaretlerin olumsuzlanması zaten gerekmez; kusur ortadan kalkar"],
                 ["6 yüzlük cümlede işaretler değerli yer kaplar"]) },
@@ -190,7 +190,7 @@ const D = [
         pc: pc(["Karar ertelenir, sonradan hata düzeltilmez"],
                 ["Alfabenin %9'u boşta kalır"]) },
     ],
-    recWhy: "\"Kendi karşıtını içeren kavramlar\" seçeneği sistemin bir kusurunu anlamlı bir özelliğe çeviriyor. Yapısal işaretler ise gerekirse simetrik köklerden karşılanabilir.",
+    recWhy: "Tümleyen kuralında bu 6 kökün olumsuzu, kendisinin dönmüş hali gibi görünür. İşaretler olumsuzlanmadığı için sorun ortadan kalkar.",
   },
   {
     id: "ikon", title: "Glif anlamına benzemeli mi?",
@@ -229,12 +229,12 @@ function render() {
         ${d.opts.map(o => `
           <label class="opt">
             <input type="radio" name="${d.id}" value="${o.id}" ${st[d.id]?.pick === o.id ? "checked" : ""}>
-            <div class="opt-head"><b>${o.t}</b>${o.rec ? '<span class="tag rec">Öneri</span>' : ""}</div>
+            <div class="opt-head"><b>${o.t}</b>${o.rec ? '<span class="tag rec">Karar</span>' : ""}</div>
             ${o.ex()}
             ${o.pc}
           </label>`).join("")}
       </div>
-      <div class="rec-why"><b>Önerinin gerekçesi:</b> ${d.recWhy}</div>
+      <div class="rec-why"><b>Gerekçe:</b> ${d.recWhy}</div>
       <div class="note"><textarea data-note="${d.id}" placeholder="Not (isteğe bağlı)">${(st[d.id]?.note || "").replace(/</g, "&lt;")}</textarea></div>
     </section>`).join("");
   refresh();
@@ -264,14 +264,14 @@ function refresh() {
     <h2>Özet (${n}/${D.length})</h2>
     <table>${D.map((d, i) => {
       const o = d.opts.find(o => o.id === p(d.id));
-      return `<tr><td>${i + 1}. ${d.title}</td><td>${o ? `<b>${o.t}</b>${o.rec ? "" : ' <span class="muted">(öneriden farklı)</span>'}` : '<span class="muted">seçilmedi</span>'}${st[d.id]?.note ? `<br><span class="muted">${st[d.id].note.replace(/</g, "&lt;")}</span>` : ""}</td></tr>`;
+      return `<tr><td>${i + 1}. ${d.title}</td><td>${o ? `<b>${o.t}</b>${o.rec ? "" : ' <span class="muted">(karardan farklı)</span>'}` : '<span class="muted">seçilmedi</span>'}${st[d.id]?.note ? `<br><span class="muted">${st[d.id].note.replace(/</g, "&lt;")}</span>` : ""}</td></tr>`;
     }).join("")}</table>
     <div class="actions">
       <button class="btn primary" id="dl">Kararları JSON indir</button>
       <button class="btn" id="cp">Kopyala</button>
-      <button class="btn" id="allrec">Tüm önerileri seç</button>
+      <button class="btn" id="allrec">Verilen kararları seç</button>
     </div>
-    <p class="muted" style="margin:10px 0 0">Seçimler yalnızca bu tarayıcıda saklanır. Kesinleşen kararlar LEXICON_PRINCIPLES.md belgesine yazılacak.</p>`;
+    <p class="muted" style="margin:10px 0 0">Seçimler yalnızca bu tarayıcıda saklanır. Verilen kararlar LEXICON_PRINCIPLES.md belgesinde.</p>`;
   document.getElementById("dl").onclick = () => {
     const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([JSON.stringify(exportData(), null, 2)], { type: "application/json" })), download: "raqur-kararlar.json" });
     a.click(); URL.revokeObjectURL(a.href);

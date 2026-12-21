@@ -23,23 +23,19 @@ Küpte her yüzün merkez hücresi sabittir (SPEC §4.1). Bu yüzden bir glif, 8
 
 Öz-tümleyen köklerde siyah↔beyaz çevrilince aynı kök çıkar, yalnızca kip değişir. Olumsuzluk kuralı seçilirken bunlara özel bir rol gerekir.
 
-## Faz 2: Sözlük İlkeleri (sürüyor)
+## Faz 2: Sözlük İlkeleri (tamamlandı, 2026-12-21)
 
-Tek tek sözcüklerden önce kurallar belirlenir. **Beş karar açıktır:**
+Beş karar verildi; kurallar, örnekler ve karşı örnekler [`LEXICON_PRINCIPLES.md`](LEXICON_PRINCIPLES.md) belgesinde. Kararlardan önce 243 varyasyonun tamamı `ref/varyasyon.ts` ile denendi; sonuçlar `atlas/varyasyonlar.html` sayfasında.
 
-1. **Merkez biti ne anlatır?** Taslaktaki eğilim: 0 = kavram, 1 = eylem.
-2. **Yön ne anlatır?** Eğilim: çekim. Bir yüzü çevirmek o yüzün glifini tam 90° döndürür.
-3. **Olumsuzluk nasıl gösterilir?** Eğilim: 8 dış hücrenin tümleyeni “değil”, ayna “karşı yön”.
-4. **6 öz-tümleyen kök ne işe yarar?** Eğilim: kendi karşıtını içeren kavramlar (denge, sınır, geçiş).
-5. **Glif anlamına benzemeli mi?** Eğilim: çekirdek ikonik, gerisi kurallı.
-
-Seçenekler gerçek gliflerle [`atlas/kararlar.html`](https://mustafaiskender.com/projects/raqur/kararlar.html) sayfasında karşılaştırılır.
-
-**Çıktı:** `LEXICON_PRINCIPLES.md`. **Bitti ölçütü:** Her kural için bir örnek sözcük çifti ve bir karşı örnek.
+1. **Merkez biti:** 0 = kavram, 1 = eylem.
+2. **Yön:** zaman.
+3. **Olumsuzluk:** 8 dış hücrenin tümleyeni “değil”, ayna “karşı yön”.
+4. **6 öz-tümleyen kök:** yapı işareti.
+5. **Benzerlik:** çekirdek ikonik, gerisi kurallı.
 
 ## Faz 3: Çekirdek Sözlük v0
 
-70 kökün ilk 30–40'ı: işleçler, temel varlıklar, temel eylemler. Geri kalanı dilin büyümesi için boş bırakılır.
+Kurallar 32 temel sözcük ve 6 yapı işareti bırakır: temel varlıklar, temel eylemler, işaretler. Bir bölümü dilin büyümesi için boş bırakılır.
 
 **Çıktı:** `lexicon/core.rql.json` (Türkçe ve İngilizce etiketli) ve Faz 2 kurallarını denetleyen bir doğrulayıcı. **Bitti ölçütü:** Doğrulayıcı hatasız geçer ve sözlükle 10 örnek cümle yazılabilir.
 
@@ -64,4 +60,4 @@ Eksik telafi araçları (günlük kaydı, yedek ve içerik silme) eklenir. Planl
 
 ## English summary
 
-Phases 0 (specification, reference interpreter) and 1 (glyph atlas) are complete. **Phase 2 is in progress:** five lexicon rules are open. What does the center bit mean (leaning: concept/action)? What does orientation mean (inflection)? How is negation shown (complement of the 8 outer cells; mirror for opposite direction)? What are the 6 self-complementary roots for? Should glyphs resemble their meanings (a mix)? None of these is final. Next come a core lexicon of 30–40 roots, sentence structure, tools, and Runix integration, where the planner moves from dry runs to approved real execution. Open research: universality of conditional moves, and multi-cube memory.
+Phases 0 (specification, reference interpreter), 1 (glyph atlas) and 2 (lexicon rules) are complete. The five rules are in [`LEXICON_PRINCIPLES.md`](LEXICON_PRINCIPLES.md), chosen after testing all 243 combinations. Next come a core lexicon of up to 32 base words, sentence structure, tools, and Runix integration, where the planner moves from dry runs to approved real execution. Open research: universality of conditional moves, and multi-cube memory.
