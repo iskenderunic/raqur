@@ -1,2 +1,7 @@
 node_modules/
 .DS_Store
+
+# Yerel çalışma dosyaları (herkese açık repoya girmez)
+CLAUDE.md
+SEYIR_DEFTERI.md
+.claude/
