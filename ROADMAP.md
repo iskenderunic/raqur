@@ -33,11 +33,11 @@ Beş karar verildi; kurallar, örnekler ve karşı örnekler [`LEXICON_PRINCIPLE
 4. **6 öz-tümleyen kök:** yapı işareti.
 5. **Benzerlik:** çekirdek ikonik, gerisi kurallı.
 
-## Faz 3: Çekirdek Sözlük v0
+## Faz 3: Çekirdek Sözlük v0 (tamamlandı, 2026-12-21)
 
-Kurallar 32 temel sözcük ve 6 yapı işareti bırakır: temel varlıklar, temel eylemler, işaretler. Bir bölümü dilin büyümesi için boş bırakılır.
+Kurallar 32 temel sözcüklük yer ve 6 yapı işareti bırakır. Sözlük v0 bunların 30'unu kullanır; K25–K27 karşıt çifti dilin büyümesi için boştur. Glifler `atlas/sozluk.html` sayfasında. Öğrenme kolaylığı insanlarla denenmedi.
 
-**Çıktı:** `lexicon/core.rql.json` (Türkçe ve İngilizce etiketli) ve Faz 2 kurallarını denetleyen bir doğrulayıcı. **Bitti ölçütü:** Doğrulayıcı hatasız geçer ve sözlükle 10 örnek cümle yazılabilir.
+**Çıktı:** `lexicon/core.rql.json` (Türkçe ve İngilizce etiketli) ve Faz 2 kurallarını denetleyen `ref/sozluk.ts`. **Bitti ölçütü:** Doğrulayıcı hatasız geçer ve sözlükle 10 örnek cümle yazılabilir.
 
 ## Faz 4: Cümle Yapısı
 
@@ -60,4 +60,4 @@ Eksik telafi araçları (günlük kaydı, yedek ve içerik silme) eklenir. Planl
 
 ## English summary
 
-Phases 0 (specification, reference interpreter), 1 (glyph atlas) and 2 (lexicon rules) are complete. The five rules are in [`LEXICON_PRINCIPLES.md`](LEXICON_PRINCIPLES.md), chosen after testing all 243 combinations. Next come a core lexicon of up to 32 base words, sentence structure, tools, and Runix integration, where the planner moves from dry runs to approved real execution. Open research: universality of conditional moves, and multi-cube memory.
+Phases 0 (specification, reference interpreter), 1 (glyph atlas), 2 (lexicon rules) and 3 (core lexicon v0, 30 base words with Turkish and English labels) are complete. The five rules are in [`LEXICON_PRINCIPLES.md`](LEXICON_PRINCIPLES.md), chosen after testing all 243 combinations. Next come sentence structure, tools, and Runix integration, where the planner moves from dry runs to approved real execution. Open research: universality of conditional moves, and multi-cube memory.

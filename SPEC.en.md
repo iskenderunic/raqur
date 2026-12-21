@@ -198,7 +198,7 @@ This resembles the **Fredkin gate** (controlled swap) of reversible computing: t
 |---|---|
 | `.rqr` | Program: moves, groups, conditional moves; comments with `#` |
 | `.rqs` | State: 54 bits (§4 text form) |
-| `.rql.json` | Lexicon: `{ "profil": 0–63, "kip": "dönmez", "glifler": { "<canonical>": "<concept>" } }` |
+| `.rql.json` | Lexicon: `sozcukler` (words: root `k`, `kavram` = concept, `eylem` = action, `en`), `isaretler` (markers), `bos` (free roots) and `cumleler` (sentences). Example: `lexicon/core.rql.json` |
 
 ---
 
@@ -216,7 +216,7 @@ This resembles the **Fredkin gate** (controlled swap) of reversible computing: t
 
 1. **Universality:** with ancilla cells, can conditional moves build every reversible Boolean function within bounded memory? The similarity to Fredkin gates raises the question, but there is **neither a proof nor a disproof**. The invariants in §5 limit which states can be turned into one another, so a construction has to encode bits in a way compatible with them.
 2. **Memory:** one cube is 54 bits. Multiple cubes (a cube tape) and moves between cubes need to be defined.
-3. **Lexicon:** a first community lexicon for the 140 glyphs.
+3. **Lexicon:** a first lexicon (30 words) is in `lexicon/core.rql.json`. Sentence structure is undefined, and learnability has not been tested with people.
 4. **Error correction:** D1–D3 detect errors. Correction requires additional coding.
 5. **Reading:** an orientation mark standard for reliable camera reading.
 

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Raqur Çekirdek Sözlük v0</title>
+<style>
+:root {
+  --bg: #f6f5f1; --panel: #ffffff; --text: #1c1b18; --muted: #6b6860; --line: #dedbd2;
+  --ink: #1c1b18; --off: #ffffff; --chip: #eeece6; --rec: #15803d; --rec-bg: #e8f5ec;
+  --warn: #b45309; --warn-bg: #fdf3e2; --mirror: #2f6fdb; --comp: #c2410c; --pick: #1c1b18;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #131312; --panel: #1c1c1a; --text: #ecebe6; --muted: #9a978e; --line: #34332f;
+    --ink: #ecebe6; --off: #232321; --chip: #262624; --rec: #4ade80; --rec-bg: #15251b;
+    --warn: #fbbf24; --warn-bg: #2a2212; --mirror: #6ea0ff; --comp: #fb923c; --pick: #ecebe6;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #131312; --panel: #1c1c1a; --text: #ecebe6; --muted: #9a978e; --line: #34332f;
+  --ink: #ecebe6; --off: #232321; --chip: #262624; --rec: #4ade80; --rec-bg: #15251b;
+  --warn: #fbbf24; --warn-bg: #2a2212; --mirror: #6ea0ff; --comp: #fb923c; --pick: #ecebe6;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 32px 16px 80px; }
+h1 { font-size: 28px; margin: 0 0 6px; letter-spacing: -0.01em; }
+.sub { color: var(--muted); margin: 0 0 20px; max-width: 72ch; }
+nav.toc { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 28px; }
+nav.toc a { text-decoration: none; color: var(--text); background: var(--chip); padding: 5px 10px; border-radius: 7px; font-size: 13px; }
+nav.toc a .st { color: var(--muted); margin-left: 4px; }
+nav.toc a.done .st { color: var(--rec); }
+h2 { font-size: 20px; margin: 32px 0 4px; } .m { color: var(--muted); margin: 0 0 12px; max-width: 72ch; }
+.scroll { overflow-x: auto; } table { border-collapse: collapse; width: 100%; background: var(--panel); }
+th, td { border-bottom: 1px solid var(--line); padding: 9px 10px; text-align: left; font-size: 14px; vertical-align: middle; } th { color: var(--muted); font-weight: 600; }
+td .c { display: flex; gap: 10px; align-items: center; } svg.g { flex: none; }
+.row { display: flex; flex-wrap: wrap; gap: 14px; margin: 6px 0 20px; } figure { margin: 0; width: 78px; text-align: center; font-size: 12px; color: var(--muted); } figure svg { display: block; margin: 0 auto 4px; }
+</style></head><body><div class="wrap">
+<h1>Raqur çekirdek sözlük v0</h1><p class="sub">30 temel sözcük ve 6 yapı işareti. K25 ve K27, sonradan eklenecek bir karşıt çift için boş bırakıldı. Öğrenme kolaylığı insanlarla denenmedi.</p>
+<div id="o"></div></div>
+<script>
+const D = {"groups":[{"t":"Karşı yönlü çiftler","p":"Alt alta iki sözcük birbirinin aynasıdır.","rows":[{"k":"K21","c":{"g":13,"t":"giriş"},"a":{"g":29,"t":"gir"},"p":{"g":278,"t":"gir + geçmiş"},"n":{"g":498,"t":"gir + değil"}},{"k":"K24","c":{"g":37,"t":"çıkış"},"a":{"g":53,"t":"çık"},"p":{"g":404,"t":"çık + geçmiş"},"n":{"g":474,"t":"çık + değil"}},{"k":"K22","c":{"g":14,"t":"yayın"},"a":{"g":30,"t":"yayınla"},"p":{"g":306,"t":"yayınla + geçmiş"},"n":{"g":497,"t":"yayınla + değil"}},{"k":"K23","c":{"g":35,"t":"geri çekme"},"a":{"g":51,"t":"yayından kaldır"},"p":{"g":180,"t":"yayından kaldır + geçmiş"},"n":{"g":476,"t":"yayından kaldır + değil"}},{"k":"K13","c":{"g":3,"t":"alma"},"a":{"g":19,"t":"al"},"p":{"g":52,"t":"al + geçmiş"},"n":{"g":508,"t":"al + değil"}},{"k":"K15","c":{"g":6,"t":"verme"},"a":{"g":22,"t":"ver"},"p":{"g":304,"t":"ver + geçmiş"},"n":{"g":505,"t":"ver + değil"}},{"k":"K17","c":{"g":12,"t":"başlangıç"},"a":{"g":28,"t":"başlat"},"p":{"g":274,"t":"başlat + geçmiş"},"n":{"g":499,"t":"başlat + değil"}},{"k":"K18","c":{"g":33,"t":"son"},"a":{"g":49,"t":"durdur"},"p":{"g":148,"t":"durdur + geçmiş"},"n":{"g":478,"t":"durdur + değil"}},{"k":"K29","c":{"g":70,"t":"yedek"},"a":{"g":86,"t":"yedekle"},"p":{"g":305,"t":"yedekle + geçmiş"},"n":{"g":441,"t":"yedekle + değil"}},{"k":"K30","c":{"g":76,"t":"geri yükleme"},"a":{"g":92,"t":"geri yükle"},"p":{"g":275,"t":"geri yükle + geçmiş"},"n":{"g":435,"t":"geri yükle + değil"}},{"k":"K35","c":{"g":43,"t":"artış"},"a":{"g":59,"t":"artır"},"p":{"g":182,"t":"artır + geçmiş"},"n":{"g":468,"t":"artır + değil"}},{"k":"K37","c":{"g":46,"t":"azalış"},"a":{"g":62,"t":"azalt"},"p":{"g":434,"t":"azalt + geçmiş"},"n":{"g":465,"t":"azalt + değil"}},{"k":"K42","c":{"g":101,"t":"ekleme"},"a":{"g":117,"t":"ekle"},"p":{"g":405,"t":"ekle + geçmiş"},"n":{"g":410,"t":"ekle + değil"}},{"k":"K48","c":{"g":197,"t":"silme"},"a":{"g":213,"t":"sil"},"p":{"g":285,"t":"sil + geçmiş"},"n":{"g":314,"t":"sil + değil"}}]},{"t":"Diğer sözcükler","p":"Karşı yönü olmayan varlıklar ve eylemler.","rows":[{"k":"K11","c":{"g":1,"t":"Runix"},"a":{"g":17,"t":"çalıştır"},"p":{"g":20,"t":"çalıştır + geçmiş"},"n":{"g":510,"t":"çalıştır + değil"}},{"k":"K12","c":{"g":2,"t":"insan"},"a":{"g":18,"t":"sor"},"p":{"g":48,"t":"sor + geçmiş"},"n":{"g":509,"t":"sor + değil"}},{"k":"K14","c":{"g":5,"t":"yazı"},"a":{"g":21,"t":"yaz"},"p":{"g":276,"t":"yaz + geçmiş"},"n":{"g":506,"t":"yaz + değil"}},{"k":"K16","c":{"g":10,"t":"sunucu"},"a":{"g":26,"t":"bağlan"},"p":{"g":50,"t":"bağlan + geçmiş"},"n":{"g":501,"t":"bağlan + değil"}},{"k":"K19","c":{"g":7,"t":"sınır"},"a":{"g":23,"t":"sınırla"},"p":{"g":308,"t":"sınırla + geçmiş"},"n":{"g":504,"t":"sınırla + değil"}},{"k":"K20","c":{"g":11,"t":"kayıt"},"a":{"g":27,"t":"kaydet"},"p":{"g":54,"t":"kaydet + geçmiş"},"n":{"g":500,"t":"kaydet + değil"}},{"k":"K26","c":{"g":42,"t":"değişiklik"},"a":{"g":58,"t":"değiştir"},"p":{"g":178,"t":"değiştir + geçmiş"},"n":{"g":469,"t":"değiştir + değil"}},{"k":"K28","c":{"g":69,"t":"kontrol"},"a":{"g":85,"t":"kontrol et"},"p":{"g":277,"t":"kontrol et + geçmiş"},"n":{"g":442,"t":"kontrol et + değil"}},{"k":"K31","c":{"g":97,"t":"zaman"},"a":{"g":113,"t":"bekle"},"p":{"g":149,"t":"bekle + geçmiş"},"n":{"g":414,"t":"bekle + değil"}},{"k":"K32","c":{"g":98,"t":"rapor"},"a":{"g":114,"t":"bildir"},"p":{"g":177,"t":"bildir + geçmiş"},"n":{"g":413,"t":"bildir + değil"}},{"k":"K36","c":{"g":45,"t":"onay"},"a":{"g":61,"t":"onayla"},"p":{"g":406,"t":"onayla + geçmiş"},"n":{"g":466,"t":"onayla + değil"}},{"k":"K40","c":{"g":78,"t":"hata"},"a":{"g":94,"t":"hata ver"},"p":{"g":307,"t":"hata ver + geçmiş"},"n":{"g":433,"t":"hata ver + değil"}}]},{"t":"Durum sözcükleri","p":"Zaman almaz; olumsuzu kendi başına bir sözcüktür.","rows":[{"k":"K01","c":{"g":0,"t":"boş"},"a":null,"p":null,"n":{"g":495,"t":"dolu"}},{"k":"K02","c":{"g":170,"t":"var"},"a":null,"p":null,"n":{"g":325,"t":"yok"}},{"k":"K05","c":{"g":40,"t":"doğru"},"a":null,"p":null,"n":{"g":455,"t":"yanlış"}},{"k":"K06","c":{"g":68,"t":"şimdi"},"a":null,"p":null,"n":{"g":427,"t":"başka zaman"}}]}],"marks":[{"g":108,"t":"-i (nesne)"},{"g":198,"t":"mı? (soru)"},{"g":15,"t":"-e (varış)"},{"g":39,"t":"-den (çıkış yeri)"},{"g":99,"t":"eğer (koşul)"},{"g":141,"t":"o zaman (sonuç)"}],"sents":[{"tr":"Runix yazıyı yayınladı.","f":[{"g":1,"t":"Runix"},{"g":5,"t":"yazı"},{"g":108,"t":"-i"},{"g":306,"t":"yayınla + geçmiş"}]},{"tr":"Yedekle, yayınla.","f":[{"g":86,"t":"yedekle"},{"g":30,"t":"yayınla"}]},{"tr":"İnsan sunucuyu kontrol etti mi?","f":[{"g":2,"t":"insan"},{"g":10,"t":"sunucu"},{"g":108,"t":"-i"},{"g":277,"t":"kontrol et + geçmiş"},{"g":198,"t":"mı?"}]},{"tr":"Hata varsa geri yükle.","f":[{"g":99,"t":"eğer"},{"g":78,"t":"hata"},{"g":170,"t":"var"},{"g":141,"t":"o zaman"},{"g":92,"t":"geri yükle"}]},{"tr":"Onay yoksa yayınlama.","f":[{"g":99,"t":"eğer"},{"g":45,"t":"onay"},{"g":325,"t":"var + değil"},{"g":141,"t":"o zaman"},{"g":497,"t":"yayınla + değil"}]},{"tr":"Sınırı artırma.","f":[{"g":7,"t":"sınır"},{"g":108,"t":"-i"},{"g":468,"t":"artır + değil"}]},{"tr":"Yedekten geri yükle.","f":[{"g":70,"t":"yedek"},{"g":39,"t":"-den"},{"g":92,"t":"geri yükle"}]},{"tr":"Raporu insana ver.","f":[{"g":98,"t":"rapor"},{"g":108,"t":"-i"},{"g":2,"t":"insan"},{"g":15,"t":"-e"},{"g":22,"t":"ver"}]},{"tr":"Şimdi durdur, bekle.","f":[{"g":68,"t":"şimdi"},{"g":49,"t":"durdur"},{"g":113,"t":"bekle"}]},{"tr":"Runix hatayı silmedi.","f":[{"g":1,"t":"Runix"},{"g":78,"t":"hata"},{"g":108,"t":"-i"},{"g":242,"t":"sil + değil + geçmiş"}]}]};
+function glyph(bits, size = 48) {
+  const c = size / 3, pad = Math.max(1, size / 30), rr = size / 16;
+  let s = `<svg class="g" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true">`;
+  for (let i = 0; i < 9; i++) {
+    const x = (i % 3) * c + pad, y = Math.floor(i / 3) * c + pad, w = c - 2 * pad, on = (bits >> i) & 1;
+    s += `<rect x="${x}" y="${y}" width="${w}" height="${w}" rx="${rr}" fill="var(${on ? "--ink" : "--off"})" stroke="var(--line)" stroke-width="${on ? 0 : 1}"/>`;
+    if (i === 4) s += `<rect x="${x - pad / 2}" y="${y - pad / 2}" width="${w + pad}" height="${w + pad}" rx="${rr}" fill="none" stroke="var(--muted)" stroke-dasharray="2 2"/>`;
+  }
+  return s + "</svg>";
+}
+
+
+const cell = (x) => x ? `<td><div class="c">${glyph(x.g, 36)}${x.t}</div></td>` : "<td>–</td>";
+const head = "<tr><th>Kök</th><th>Kavram</th><th>Eylem</th><th>Geçmiş</th><th>Değil</th></tr>";
+document.getElementById("o").innerHTML = D.groups.map((g) => `<h2>${g.t}</h2><p class="m">${g.p}</p><div class="scroll"><table>${head}${g.rows.map((r) => `<tr><td>${r.k}</td>${[r.c, r.a, r.p, r.n].map(cell).join("")}</tr>`).join("")}</table></div>`).join("")
+ + `<h2>Yapı işaretleri</h2><div class="row">${D.marks.map((x) => `<figure>${glyph(x.g, 54)}${x.t}</figure>`).join("")}</div><h2>Örnek cümleler</h2>`
+ + D.sents.map((s) => `<strong>${s.tr}</strong><div class="row">${s.f.map((x) => `<figure>${glyph(x.g, 54)}${x.t}</figure>`).join("")}</div>`).join("");
+</script></body></html>

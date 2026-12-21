@@ -11,6 +11,7 @@ jobs:
       - run: bun ref/verify.ts
       - run: bun ref/atlas.ts
       - run: bun ref/varyasyon.ts
+      - run: bun ref/sozluk.ts
       - name: Üretilen atlas dosyaları güncel mi?
         run: git diff --exit-code atlas/
       - run: bun ref/plan.ts examples/yayin.rqr saglik=1 temiz=1 onay=1

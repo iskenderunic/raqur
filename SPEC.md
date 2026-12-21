@@ -198,7 +198,7 @@ Bu, tersinir hesaplamadaki **Fredkin kapısı**na (koşullu yer değiştirme) be
 |---|---|
 | `.rqr` | Program: hamleler, gruplar, koşullu hamleler; `#` ile yorum |
 | `.rqs` | Durum: 54 bit (§4 metin gösterimi) |
-| `.rql.json` | Sözlük: `{ "profil": 0–63, "kip": "dönmez", "glifler": { "<kanonik>": "<kavram>" } }` |
+| `.rql.json` | Sözlük: `sozcukler` (kök `k`, `kavram`, `eylem`, `en`), `isaretler`, `bos` ve `cumleler`. Örnek: `lexicon/core.rql.json` |
 
 ---
 
@@ -216,7 +216,7 @@ Bu, tersinir hesaplamadaki **Fredkin kapısı**na (koşullu yer değiştirme) be
 
 1. **Evrensellik:** Koşullu hamleler, yardımcı (ancilla) hücrelerle birlikte, sınırlı bellek içinde her tersinir Boole fonksiyonunu kurabilir mi? Fredkin benzerliği soruyu akla getirir, ama **bir ispat ya da karşı ispat yoktur**. §5'teki değişmezler hangi durumların birbirine dönüşebileceğini sınırlar; bu yüzden bir kurulum, bitleri değişmezlerle uyumlu biçimde kodlamak zorundadır.
 2. **Bellek:** Bir küp 54 bittir. Çoklu küp (küp şeridi) ve küpler arası hamle tanımı gerekir.
-3. **Sözlük:** 140 glif için ilk topluluk sözlüğü.
+3. **Sözlük:** İlk sözlük (30 sözcük) `lexicon/core.rql.json` dosyasındadır. Cümle yapısı tanımlı değildir ve öğrenme kolaylığı insanlarla denenmemiştir.
 4. **Hata düzeltme:** D1–D3 hatayı tespit eder. Düzeltme için ek kodlama gerekir.
 5. **Okuma:** Kamerayla güvenilir okuma için yön işareti standardı.
 

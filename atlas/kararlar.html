@@ -197,7 +197,7 @@ const D = [
     why: "3×3 ızgarada çok az şekil gerçekten bir şeye benzer: çizgi, köşe, çerçeve, ok. Ok örneği bir çakışmayı gösteriyor: ↑ ile ↓ aynı kökün iki yönü. Yön = çekim seçilirse oklar yön anlatamaz.",
     opts: [
       { id: "ikonik", t: "İkonik: her glif anlamına benzesin",
-        ex: () => ex([[G("K19"), "K19 · üst / sınır"], [G("K04"), "K04 · bütün"], [G("K01"), "K01 · hiç"], [G("K26"), "K26 · ↑ yön"], [G("K26", { r: 2 }), "K26 · ↓ aynı kök!"]]),
+        ex: () => ex([[G("K19"), "K19 · üst / sınır"], [G("K04"), "K04 · dolu"], [G("K01"), "K01 · boş"], [G("K26"), "K26 · ↑ yön"], [G("K26", { r: 2 }), "K26 · ↓ aynı kök!"]]),
         pc: pc(["Öğrenmesi en kolay; ilk bakışta tahmin edilebilir"],
                 ["70 kökün çoğu hiçbir şeye benzemiyor; kural yetmez", "Oklar yön kuralıyla çakışır: ↑ ve ↓ aynı kök"]) },
       { id: "soyut", t: "Soyut: anlam yalnızca kurallardan gelir",
@@ -205,7 +205,7 @@ const D = [
         pc: pc(["Tamamen tutarlı; bütün kökler eşit"],
                 ["Ezberlemek zor; insan için soğuk"]) },
       { id: "karma", t: "Karma: çekirdek ikonik, gerisi kurallı", rec: true,
-        ex: () => ex([[G("K01"), "hiç"], [G("K04"), "hep"], [G("K19"), "sınır"], "·", [G("K21", { m: 1 }), "yaz (kurallı)"]]),
+        ex: () => ex([[G("K01"), "boş"], [G("K04"), "dolu"], [G("K19"), "sınır"], "·", [G("K21", { m: 1 }), "gir (kurallı)"]]),
         pc: pc(["Açık ikonik fırsatlar (boş/dolu, çizgi, çerçeve) kullanılır, geri kalanı zorlanmaz", "Yön anlatan sözcükler ok yerine ayna çiftlerine verilir; çakışma kalkar"],
                 ["İki farklı mantık bir arada; hangi kökün ikonik olduğu belgelenmeli"]) },
     ],

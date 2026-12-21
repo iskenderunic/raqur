@@ -4,7 +4,7 @@
 
 *English below.* · Tanıtım ve deneme sayfası: https://mustafaiskender.com/raqur
 
-> **Durum: taslak (v0.1.0).** Geometri, program katmanı ve değişmezler çalışan kodla doğrulandı. Gliflerin anlamlarını belirleyecek sözlük henüz yok; [kuralları](LEXICON_PRINCIPLES.md) belirlendi. Runix bu dili henüz çalıştırmıyor; planlayıcı yalnızca kuru çalıştırma yapar.
+> **Durum: taslak (v0.1.0).** Geometri, program katmanı ve değişmezler çalışan kodla doğrulandı. 30 sözcüklük ilk [sözlük](lexicon/core.rql.json) [kurallarıyla](LEXICON_PRINCIPLES.md) birlikte hazır; cümle yapısı henüz yok. Runix bu dili henüz çalıştırmıyor; planlayıcı yalnızca kuru çalıştırma yapar.
 
 Bir yüz bir sembol (glif), altı yüz bir durum, bir hamle dizisi bir programdır. Programı çalıştırmak küpü çevirmektir.
 
@@ -44,6 +44,7 @@ bun ref/plan.ts examples/yayin.rqr saglik=1 temiz=1 onay=1   # eylem planı (kur
 | `ref/verify.ts` | İddiaların doğrulaması |
 | `ref/plan.ts`, `profiles/runix-ops.ts` | Eylem planlayıcı ve ilk eylem profili (taslak) |
 | `atlas/atlas.html` | Glif atlası: 70 kök × 2 kip. [Tarayıcıda aç](https://mustafaiskender.com/projects/raqur/atlas.html) |
+| `lexicon/core.rql.json`, `ref/sozluk.ts`, `atlas/sozluk.html` | Çekirdek sözlük v0, denetleyicisi ve glifleri. [Tarayıcıda aç](https://mustafaiskender.com/projects/raqur/sozluk.html) |
 | `atlas/varyasyonlar.html`, `ref/varyasyon.ts` | Beş kararın 243 birleşiminin denemesi |
 | `atlas/kararlar.html` | Sözlük kararlarını karşılaştırma aracı. [Tarayıcıda aç](https://mustafaiskender.com/projects/raqur/kararlar.html) |
 
@@ -54,7 +55,7 @@ bun ref/plan.ts examples/yayin.rqr saglik=1 temiz=1 onay=1   # eylem planı (kur
 | Kapsam | Lisans | Dosya |
 |---|---|---|
 | Kod (`ref/`, `profiles/`, `examples/`, `atlas/*.html`, `.github/`) | AGPL-3.0-or-later | [LICENSE](LICENSE) |
-| Şartname, belgeler, glif verisi (`*.md`, `atlas/atlas.json`) ve ileride eklenecek sözlükler | CC BY-SA 4.0 | [LICENSE-CONTENT](LICENSE-CONTENT) |
+| Şartname, belgeler, glif verisi (`*.md`, `atlas/atlas.json`) ve sözlükler (`lexicon/`) | CC BY-SA 4.0 | [LICENSE-CONTENT](LICENSE-CONTENT) |
 
 Copyright © 2026 Mustafa İskender ve Raqur katkıcıları.
 
@@ -68,7 +69,7 @@ Katkıya açıktır: [CONTRIBUTING.md](CONTRIBUTING.md). “Rubik's Cube” tesc
 
 Introduction and playground: https://mustafaiskender.com/en/raqur
 
-> **Status: draft (v0.1.0).** The geometry, the program layer and the invariants are verified by running code. The lexicon that will give glyphs their meanings does not exist yet; its [rules](LEXICON_PRINCIPLES.md) are decided. Runix does not execute this language yet; the planner only performs dry runs.
+> **Status: draft (v0.1.0).** The geometry, the program layer and the invariants are verified by running code. A first [lexicon](lexicon/core.rql.json) of 30 words exists along with its [rules](LEXICON_PRINCIPLES.md); sentence structure is not defined yet. Runix does not execute this language yet; the planner only performs dry runs.
 
 One face is a symbol (glyph), six faces are a state, a sequence of moves is a program. Running a program means turning the cube.
 
