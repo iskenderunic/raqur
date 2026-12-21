@@ -1,5 +1,5 @@
 // Raqur referans çekirdeği — küp geometrisi, hamleler, glifler.
-// Lisans: GPL-3.0-or-later
+// SPDX-License-Identifier: GPL-3.0-or-later
 
 export const FACES = ["U", "R", "F", "D", "L", "B"] as const;
 export type Face = (typeof FACES)[number];
@@ -41,7 +41,9 @@ export const classOf = (i: number): CellClass => {
 };
 
 // Küp parçaları (cubie): aynı p'yi paylaşan hücreler.
-export const CUBIES: number[][] = [...Map.groupBy(FACELETS.map((_, i) => i), (i) => String(FACELETS[i].p)).values()];
+const byPiece = new Map<string, number[]>();
+FACELETS.forEach((f, i) => byPiece.set(String(f.p), [...(byPiece.get(String(f.p)) ?? []), i]));
+export const CUBIES: number[][] = [...byPiece.values()];
 
 // Eksen etrafında -90° (yüze dışarıdan bakınca saat yönü).
 function rotCW(v: Vec, axis: Vec): Vec {

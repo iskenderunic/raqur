@@ -2,7 +2,8 @@
 
 **Sürüm:** 0.1.0 (taslak)
 **Lisans:** CC BY-SA 4.0 (bu belge) · GPL-3.0-or-later (referans kod)
-**Durum:** Deneysel. Bu belgedeki her sayısal iddia `ref/verify.ts` ile doğrulanır.
+**Durum:** Deneysel. Bu belgedeki geometri, glif, mertebe ve değişmez iddiaları `ref/verify.ts` ile doğrulanır.
+**Çeviri:** [English](SPEC.en.md). Asıl metin Türkçe olandır.
 
 ---
 
@@ -16,7 +17,7 @@ Raqur, **3×3×3 küp geometrisi üzerinde tanımlı, tersinir ve bilgiyi koruya
 | **Küp** | 6 yüz, 54 hücre | Bir durum — 6 glifin bir arada tuttuğu anlam |
 | **Program** | Hamle dizisi | Bir dönüşüm — durumu başka bir duruma götüren işlem |
 
-Raqur, **Runix** ekosisteminin dili olarak tasarlanmıştır.
+Raqur, [Runix](https://github.com/iskenderunic/runix)'in **eylem dili** olarak tasarlanmaktadır (§12). Runix'in düşünme dili ya da bir iletişim protokolü değildir ve Runix bugün Raqur programı çalıştırmaz.
 
 Temel fikir: **bir programı çalıştırmak, küpü çevirmektir.** Çevirmek hiçbir bilgiyi yok etmez; dolayısıyla her Raqur programı geri alınabilir ve belirli nicelikleri daima korur.
 
@@ -118,7 +119,9 @@ Hangi program çalışırsa çalışsın aşağıdakiler **değişmez**:
 
 **Neden:** Temel hamleler parçaları bütün olarak taşır. Köşe parçası köşede, kenar parçası kenarda kalır ve bir parçanın hücreleri birbirinden ayrılmaz.
 
-**Kullanım:** Gönderen, başlangıç durumunun (D1, D2, D3) değerlerini de iletir. Alıcı sonucu kontrol eder. **Herhangi tek bir bitin bozulması her durumda tespit edilir** (doğrulandı). Bu yöntem hatayı tespit eder, düzeltmez.
+**Kullanım:** Gönderen, başlangıç durumunun (D1, D2, D3) değerlerini durumla birlikte **ayrıca iletir**; bu küçük bir ek veridir. Alıcı sonucu bu değerlerle karşılaştırır. **Herhangi tek bir bitin bozulması her durumda tespit edilir:** bozulan bit ya bir merkezi ya da tek bir parçanın `1` sayısını değiştirir, dolayısıyla D1, D2 veya D3 değişir.
+
+**Sınır:** Birden çok bit bozulduğunda değişmezler aynı kalabilir. Örneğin bir köşeden bir `1` silinip boş bir köşeye bir `1` eklenirse fark görülmez. İletilen (D1, D2, D3) değerlerinin de sağlam ulaşması gerekir. Bu yöntem hatayı tespit eder, düzeltmez; kasıtlı değişikliğe karşı koruma sağlamaz.
 
 Bir yan etki olarak, programlar `1`'lerin toplam sayısını da korur. Raqur bu anlamda **korunumlu (conservative)** bir hesaplama modelidir.
 
@@ -185,7 +188,7 @@ Koşullu hamleler de parçaları bütün olarak taşıdığı için:
 - program **tersinirdir**,
 - program **deterministiktir**.
 
-Bu, tersinir hesaplamadaki **Fredkin kapısı**nın (koşullu yer değiştirme) küp üzerindeki genellemesidir.
+Bu, tersinir hesaplamadaki **Fredkin kapısı**na (koşullu yer değiştirme) benzer: orada bir bit iki biti, burada bir ya da daha çok hücre 20 hücreyi koşula bağlı olarak yer değiştirir.
 
 ---
 
@@ -211,7 +214,7 @@ Bu, tersinir hesaplamadaki **Fredkin kapısı**nın (koşullu yer değiştirme) 
 
 ## 10. Açık problemler
 
-1. **Evrensellik:** Koşullu hamleler, yardımcı (ancilla) hücrelerle birlikte, sınırlı bellek içinde her tersinir Boole fonksiyonunu kurabilir mi? Fredkin benzerliği bunu **düşündürür**, ancak henüz ispatlanmamıştır.
+1. **Evrensellik:** Koşullu hamleler, yardımcı (ancilla) hücrelerle birlikte, sınırlı bellek içinde her tersinir Boole fonksiyonunu kurabilir mi? Fredkin benzerliği soruyu akla getirir, ama **bir ispat ya da karşı ispat yoktur**. §5'teki değişmezler hangi durumların birbirine dönüşebileceğini sınırlar; bu yüzden bir kurulum, bitleri değişmezlerle uyumlu biçimde kodlamak zorundadır.
 2. **Bellek:** Bir küp 54 bittir. Çoklu küp (küp şeridi) ve küpler arası hamle tanımı gerekir.
 3. **Sözlük:** 140 glif için ilk topluluk sözlüğü.
 4. **Hata düzeltme:** D1–D3 hatayı tespit eder. Düzeltme için ek kodlama gerekir.
@@ -221,13 +224,35 @@ Bu, tersinir hesaplamadaki **Fredkin kapısı**nın (koşullu yer değiştirme) 
 
 ## 11. Önceki çalışmalar
 
-- **Singmaster notasyonu:** Hamle sözdizimi doğrudan buradan alınmıştır.
-- **Piet:** Programları görsel desen olan bir dil.
-- **Cubically:** Belleği Rubik küpü olan bir ezoterik dil. Raqur'dan farkı: Raqur'da hücreler siyah/beyaz veri taşır, küp bir glif taşıyıcısıdır ve dilin kendisi tersinir hesaplama üzerine kuruludur.
-- **Fredkin ve Toffoli:** Korunumlu ve tersinir mantık.
-- **Saga deseni (Garcia-Molina & Salem, 1987):** Telafi eylemleriyle uzun işlemler (bkz. §12).
-- **Landauer ilkesi:** Tersinir hesaplamanın enerji maliyetiyle ilişkisi.
-- **QR ve Microsoft HCCB:** 2D optik kodlama.
+Küp hamleleriyle program yazmak **yeni değildir**:
+
+- **Singmaster notasyonu:** David Singmaster'ın Aralık 1978'de geliştirdiği hamle yazımı. Raqur'un hamle sözdizimi doğrudan buradan alınmıştır. [1]
+- **Cubically:** Belleği küp olan ve hamleleri bu notasyonla yazılan ezoterik dil. Koşullu atlaması küpün çözülmüş olup olmadığına bakar. [2]
+- **Rubic, CubeCode, Cubestate, Cubik:** Küpten ya da küp notasyonundan yola çıkan diğer ezoterik diller. [3]
+- **Piet** (David Morgan-Mar): Programları soyut resim gibi görünen dil. [4]
+
+Tersinir hesaplama ve telafi:
+
+- **Landauer (1961):** Bir biti silmenin en düşük enerji maliyeti. [5] Raqur enerji tasarrufu iddia etmez; yazılımı sıradan, tersinir olmayan donanımda çalışır.
+- **Fredkin ve Toffoli (1982):** Korunumlu ve tersinir mantık. [6]
+- **Janus** (Lutz ve Derby, 1982; biçimsel anlambilim: Yokoyama ve Glück, 2007): Tersinir programlama dili. [7] Programı mekanik olarak tersine çevirme fikri Raqur'a özgü değildir.
+- **Sagas** (Garcia-Molina ve Salem, 1987): Uzun işlemleri telafi eylemleriyle geri alma (bkz. §12). [8]
+
+2B kodlama: **QR** ve **Microsoft HCCB** (renkli üçgenlerden oluşan barkod). [9]
+
+**Raqur'un farkı** şu birleşimdir: hücreler ikili veri taşır, yüzler glif olarak okunur, koşullu hamleler tersinirliği koruyacak biçimde kısıtlanır ve aynı yapı eylem planlarının telafisini türetmek için kullanılır. 2026-12-21'de esolangs.org'un "Reversible computing" kategorisindeki 58 sayfanın başlıkları arasında küp tabanlı bir dil görülmedi. Bu, kapsamlı bir literatür taraması değildir; benzer bir çalışma biliyorsan issue açabilirsin.
+
+**Kaynaklar**
+
+1. D. Singmaster, *Notes on Rubik's "Magic Cube"*, Enslow, 1981 (ilk baskı yazarın kendi yayını, 1979). https://en.wikipedia.org/wiki/David_Singmaster
+2. https://esolangs.org/wiki/Cubically
+3. https://esolangs.org/wiki/Rubic · https://esolangs.org/wiki/CubeCode · https://esolangs.org/wiki/Cubestate · https://esolangs.org/wiki/Cubik
+4. https://esolangs.org/wiki/Piet
+5. R. Landauer, "Irreversibility and Heat Generation in the Computing Process", *IBM Journal of Research and Development* 5(3), 1961, s. 183–191. https://doi.org/10.1147/rd.53.0183
+6. E. Fredkin, T. Toffoli, "Conservative Logic", *International Journal of Theoretical Physics* 21(3–4), 1982, s. 219–253. https://doi.org/10.1007/BF01857727
+7. T. Yokoyama, R. Glück, "A reversible programming language and its invertible self-interpreter", *PEPM 2007*, s. 144–153. https://doi.org/10.1145/1244381.1244404
+8. H. Garcia-Molina, K. Salem, "Sagas", *ACM SIGMOD 1987*, s. 249–259. Teknik rapor: https://www.cs.princeton.edu/research/techreps/598
+9. https://en.wikipedia.org/wiki/High_Capacity_Color_Barcode
 
 "Rubik's Cube" tescilli bir markadır. Raqur bu markayla bağlantılı değildir ve markayı kullanmaz. "3×3×3 küp" ifadesi geometriyi tanımlar.
 
@@ -235,7 +260,7 @@ Bu, tersinir hesaplamadaki **Fredkin kapısı**nın (koşullu yer değiştirme) 
 
 ## 12. Eylem profilleri (Raqur → gerçek dünya)
 
-Bir **eylem profili**, hamleleri gerçek eylemlere eşler. İlk profil `profiles/runix-ops.ts`'dir ve Runix'in el katmanındaki (iskender-ops) araçları kapsar.
+Bir **eylem profili**, hamleleri gerçek eylemlere eşler. İlk profil `profiles/runix-ops.ts`'dir; Runix'in site yönetim araçlarını (içerik yazma, commit, deploy, yedek) örnek alır. Profil **taslaktır** ve planlayıcı yalnızca kuru çalıştırma yapar: hiçbir araç çağrılmaz.
 
 | Öğe | Raqur karşılığı | Kural |
 |---|---|---|
@@ -243,15 +268,16 @@ Bir **eylem profili**, hamleleri gerçek eylemlere eşler. İlk profil `profiles
 | Gözlem | Merkez hücre | Plan başlamadan ölçülür. Merkezler hiç hareket etmediği için koşul, ters planda da aynı kalır |
 | Koşul | `?saglik:U` | Gözlem 1 ise eylem uygulanır |
 | Mühür | `!yayinla` | Tersi olmayan eylem. Yalnızca planın sonunda yer alır, insan onayı ister, telafi edilemez |
+| Hazırlık | — | Telafinin çalışması için eylemden önce yapılması gereken iş (ör. deploy'dan **önce** yedek almak). Planlayıcı bunları listeler ama yapıldığını doğrulayamaz |
 | Sorgu | — | Durumu değiştirmeyen araçlar hamle değildir |
 
 Yarım tur (`X2`) eylem profillerinde yasaktır: bir eylemi iki kez yapmak onu geri almak anlamına gelmez.
 
-**İlke:** *Runix, tersi tanımlı olmayan hiçbir eylemi yapmaz.* Tersi olmayan eylemler yalnızca mühür olarak ve açık onayla yapılabilir.
+**Tasarım ilkesi:** *Tersi tanımlı olmayan eylem plana hamle olarak giremez.* Böyle eylemler yalnızca mühür olarak, planın sonunda ve açık onayla yapılabilir.
 
-**Sınır:** Küp matematiği tersinirliği **plan düzeyinde** garanti eder. Gerçek dünyada tersinirlik, her telafi eyleminin doğru çalışmasına bağlıdır. Plan bittiğinde oluşan küp durumu, planın parmak izi olan bir **mühür**dür. Bu mühür kriptografik değildir.
+**Sınır:** Küp matematiği tersinirliği **plan düzeyinde** garanti eder. Gerçek dünyada tersinirlik, her telafi eyleminin doğru çalışmasına bağlıdır. Plan bittiğinde oluşan küp durumu planın görsel **izidir**. Bu iz benzersiz değildir (farklı planlar aynı izi verebilir) ve kriptografik bir kanıt sayılmaz.
 
-Bu yaklaşım veritabanlarındaki **Saga** desenine (Garcia-Molina & Salem, 1987) benzer. Raqur'un ona kattığı şeyler şunlardır: telafi planının mekanik olarak türetilmesi, gözlemlerin değişmeyen hücrelerde tutulması ve planın görsel mührü.
+Bu yaklaşım veritabanlarındaki **Saga** desenine (Garcia-Molina & Salem, 1987) benzer. Raqur'daki uygulamada telafi planı programın tersi olarak türetilir, gözlemler hiçbir hamlenin değiştiremediği hücrelerde tutulur ve planın görsel bir izi oluşur.
 
 Kuru çalıştırma:
 
@@ -263,10 +289,11 @@ bun ref/plan.ts examples/yayin.rqr saglik=1 temiz=1 onay=1
 
 ## 13. Sürüm geçmişi
 
-**0.1.0:** İlk doğrulanmış taslak (çalışma adı Küpixa → **Raqur**). Önceki fikir taslağından şu iddialar çıkarıldı:
+**0.1.0 (taslak, ilk yayın 2026-12-21):** İlk doğrulanmış taslak, 2026-10-01'de yazıldı. Önceki fikir taslağındaki şu iddialar yanlış ya da dayanaksız bulunduğu için **reddedildi**:
 - "2⁵⁴ × 4,3×10¹⁹ durum": hamleler yeni bit üretmez, durum uzayı 2⁵⁴'tür.
-- "6 yüzün nanosaniyede eşzamanlı optik okunması"
+- "6 yüzün nanosaniyede eşzamanlı optik okunması": tek bakışta en fazla 3 yüz görünür (§9).
 - "Latent space → 54 bit doğrudan eşleme" ve "derleyicisiz çalışma"
 - "Yüz çevirmesi = VE işlemi": çevirme permütasyondur.
-- "Rubik paritesiyle hata düzeltme": yerine §5'teki doğrulanmış tespit mekanizması konuldu.
+- "Küp paritesiyle hata düzeltme": yerine §5'teki doğrulanmış tespit mekanizması konuldu.
 - "Sabit yüz rolleri (veri/operatör/ECC…)": yerine §4.1 başlık ve §4.2 geldi.
+- "Bütünlük denetimi ek kontrol verisi gerektirmez": D1–D3 değerleri ayrıca iletilmelidir (§5).

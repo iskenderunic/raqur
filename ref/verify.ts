@@ -1,4 +1,5 @@
 // Şartnamedeki her sayısal iddiayı çalıştırarak doğrular.  bun ref/verify.ts
+// SPDX-License-Identifier: GPL-3.0-or-later
 import { CUBIES, FACELETS, MOVES, apply, canonicalGlyph, rotGlyph, classOf, compose, invariants, isIdentity, support, type Perm, type State } from "./cube.ts";
 import { format, inverse, parse, run } from "./program.ts";
 
@@ -58,12 +59,22 @@ for (let t = 0; t < 2000; t++) {
   if (JSON.stringify(invariants(out)) !== JSON.stringify(invariants(s))) invOk = false;
   if (!run(inverse(prog), out).every((b, i) => b === s[i])) revOk = false;
   // Tek bit hatası her zaman değişmezi bozar
-  const bad = out.slice(); const k = Math.random() * 54 | 0; bad[k] ^= 1;
-  if (JSON.stringify(invariants(bad)) === JSON.stringify(invariants(s))) detect = false;
+  for (let k = 0; k < 54; k++) {
+    const bad = out.slice(); bad[k] ^= 1;
+    if (JSON.stringify(invariants(bad)) === JSON.stringify(invariants(s))) detect = false;
+  }
 }
 check("Değişmezler koşullu programlar altında korunur (2000 rastgele test)", invOk);
 check("Her program tersiyle geri alınır (2000 rastgele test)", revOk);
-check("Tek bit hatası her durumda tespit edilir", detect);
+check("Tek bit hatası tespit edilir (2000 durum × 54 hücre)", detect);
+
+// Sınır: birden çok bit bozulursa değişmezler aynı kalabilir. Karşı örnek: bir köşeden 1 silinip boş bir köşeye 1 yazılır.
+{
+  const [a, b] = CUBIES.filter((c) => c.length === 3);
+  const s = new Uint8Array(54); s[a[0]] = 1;
+  const bad = s.slice(); bad[a[0]] = 0; bad[b[0]] = 1;
+  check("Sınır: iki bitlik bozulma gözden kaçabilir (karşı örnek)", JSON.stringify(invariants(bad)) === JSON.stringify(invariants(s)));
+}
 
 // Tersinirlik kuralı: kontrol hücresi hamlenin desteğindeyse reddedilir
 let rejected = false; try { parse("?9:R"); } catch { rejected = true; }

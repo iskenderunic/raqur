@@ -1,13 +1,14 @@
 // Raqur eylem profili: runix-ops
 // Runix'in el katmanı (iskender-ops MCP) araçlarını Raqur hamlelerine eşler.
-// Lisans: GPL-3.0-or-later
+// Taslak ve yalnızca kuru çalıştırma içindir: hiçbir araç çağrılmaz.
+// SPDX-License-Identifier: GPL-3.0-or-later
 
 export interface Action {
   tool: string;          // ileri eylem (iskender-ops aracı)
   what: string;
   inverse: string;       // telafi eylemi (X')
   inverseReady: boolean; // telafi aracı bugün mevcut mu?
-  before?: string;       // telafiyi mümkün kılmak için ileri eylemden ÖNCE alınan kayıt
+  before?: string;       // telafiyi mümkün kılmak için ileri eylemden ÖNCE yapılması gereken hazırlık
 }
 
 export const PROFILE = {
@@ -19,7 +20,7 @@ export const PROFILE = {
     F: {
       tool: "content_write", what: "içerik kaydını yaz",
       inverse: "content_write(önceki hâl)", inverseReady: true,
-      before: "content_read → önceki hâl saklanır (yeni kayıtsa: silme gerekir, araç yok)",
+      before: "content_read ile önceki hâli sakla (kayıt yeniyse telafi silmedir; silme aracı yok)",
     },
     R: {
       tool: "git_commit", what: "kontrol noktası (commit)",
@@ -28,7 +29,7 @@ export const PROFILE = {
     U: {
       tool: "deploy", what: "canlıya al",
       inverse: "restore_point_restore(<deploy öncesi nokta>)", inverseReady: true,
-      before: "deploy betiği otomatik restore point oluşturur (skipRestorePoint=false zorunlu)",
+      before: "restore_point_create ile yedek al (deploy aracı kendi yedeğini deploy'dan SONRA alır; o yedek U' için kullanılamaz)",
     },
     D: {
       tool: "restore_point_create", what: "sunucu yedeği al",
@@ -45,7 +46,7 @@ export const PROFILE = {
   observations: {
     saglik: { cell: 4,  tool: "server_health", what: "sunucu sağlıklı" },        // U merkezi
     temiz:  { cell: 13, tool: "git_status",    what: "çalışma ağacı temiz" },    // R merkezi
-    onay:   { cell: 22, tool: "(insan)",       what: "Mustafa onayladı" },       // F merkezi
+    onay:   { cell: 22, tool: "(insan)",       what: "insan onayı verildi" },       // F merkezi
   } as Record<string, { cell: number; tool: string; what: string }>,
 
   // Mühürler: tersi OLMAYAN eylemler. Yalnızca planın sonunda yer alabilir,

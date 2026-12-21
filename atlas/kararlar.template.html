@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Raqur Sözlük Kararları</title>
+<title>Raqur Sözlük Kararları (taslak)</title>
 <style>
 :root {
   --bg: #f6f5f1; --panel: #ffffff; --text: #1c1b18; --muted: #6b6860; --line: #dedbd2;
@@ -77,8 +77,8 @@ svg.g { display: block; }
 </head>
 <body>
 <div class="wrap">
-  <h1>Raqur Sözlük Kararları</h1>
-  <p class="sub">Sözcük seçmeden önce dilin beş temel kuralı. Her karar için seçenekleri gerçek gliflerle karşılaştır, birini seç, istersen not bırak. En altta seçimlerini JSON olarak indirip Faz 2 belgesine girdi yapabiliriz. Örnek sözcükler yalnızca kuralı göstermek içindir, sözlük değildir.</p>
+  <h1>Raqur Sözlük Kararları (taslak)</h1>
+  <p class="sub">Sözlük yazılmadan önce verilmesi gereken beş karar. <strong>Hiçbiri henüz kesinleşmedi;</strong> “Öneri” etiketi yalnızca taslaktaki eğilimi gösterir. Seçenekleri gerçek gliflerle karşılaştırabilir, seçimini JSON olarak indirip <a href="https://github.com/iskenderunic/raqur/issues" style="color:inherit">GitHub</a>'da paylaşabilirsin. Örnek sözcükler yalnızca kuralı göstermek içindir, sözlük değildir.</p>
   <nav class="toc" id="toc"></nav>
   <div id="decisions"></div>
   <div class="clash" id="clash"></div>
@@ -156,7 +156,7 @@ const D = [
   },
   {
     id: "olumsuz", title: "Olumsuzluk ve karşıtlık nasıl gösterilir?",
-    why: "İki doğal dönüşüm var: siyah↔beyaz çevirme (tümleyen) ve ayna. Önceki önerimi düzeltiyorum: <b>tüm glifi</b> çevirmek merkez kareyi de çevirir ve \"gir\" (eylem) olumsuzlanınca bir kavrama dönüşür. Çevirme yalnızca <b>8 dış hücreye</b> uygulanmalı.",
+    why: "İki doğal dönüşüm var: siyah↔beyaz çevirme (tümleyen) ve ayna. <b>Tüm glifi</b> çevirmek merkez kareyi de çevirir ve \"gir\" (eylem) olumsuzlanınca bir kavrama dönüşür. Çevirme yalnızca <b>8 dış hücreye</b> uygulanmalı.",
     opts: [
       { id: "tumleyen", t: "Dış halka tümleyeni = değil, ayna = karşı yön", rec: true,
         ex: () => { const g = G("K21", { m: 1 }); return ex([[g, "gir"], "¬", [g ^ RING, "girme"], "·", [mir(g), "çık (ayna)"], "·", [G("K21", { m: 1 }) ^ 511, "✗ tüm glif: kip bozulur"]]); },
@@ -179,7 +179,7 @@ const D = [
     opts: [
       { id: "karsit", t: "Kendi karşıtını içeren kavramlar", rec: true,
         ex: () => ex(SELF.map((r, i) => [G(r.k), `${r.k} · ${["denge", "sınır", "geçiş", "döngü", "eşik", "ayna"][i]}`])),
-        pc: pc(["Anlam ve biçim örtüşür: dengenin tersi de bir dengedir", "Felsefi olarak Wise-Tech ve C3 çizgisiyle uyumlu"],
+        pc: pc(["Anlam ve biçim örtüşür: dengenin tersi de bir dengedir", "Bir istisna, ayrı bir kural gerektirmeden anlam kazanır"],
                 ["Bu kavramları seçmek yoruma dayalı"]) },
       { id: "yapi", t: "Yapısal işaretler: cümle başı, sonu, soru, alıntı…",
         ex: () => ex(SELF.map((r, i) => [G(r.k), `${r.k} · ${["başla", "bitir", "soru", "alıntı", "ayraç", "bağla"][i]}`])),
@@ -234,7 +234,7 @@ function render() {
             ${o.pc}
           </label>`).join("")}
       </div>
-      <div class="rec-why"><b>Neden öneriyorum:</b> ${d.recWhy}</div>
+      <div class="rec-why"><b>Önerinin gerekçesi:</b> ${d.recWhy}</div>
       <div class="note"><textarea data-note="${d.id}" placeholder="Not (isteğe bağlı)">${(st[d.id]?.note || "").replace(/</g, "&lt;")}</textarea></div>
     </section>`).join("");
   refresh();
@@ -271,7 +271,7 @@ function refresh() {
       <button class="btn" id="cp">Kopyala</button>
       <button class="btn" id="allrec">Tüm önerileri seç</button>
     </div>
-    <p class="muted" style="margin:10px 0 0">Seçimler yalnızca bu tarayıcıda saklanır. JSON'u bana verdiğinde Faz 2 belgesini (LEXICON_PRINCIPLES.md) buna göre yazarım.</p>`;
+    <p class="muted" style="margin:10px 0 0">Seçimler yalnızca bu tarayıcıda saklanır. Kesinleşen kararlar LEXICON_PRINCIPLES.md belgesine yazılacak.</p>`;
   document.getElementById("dl").onclick = () => {
     const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([JSON.stringify(exportData(), null, 2)], { type: "application/json" })), download: "raqur-kararlar.json" });
     a.click(); URL.revokeObjectURL(a.href);

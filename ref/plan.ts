@@ -1,6 +1,6 @@
 // Raqur planlayıcı: bir eylem profiliyle .rqr planını KURU çalıştırır (hiçbir araç çağrılmaz).
 //   bun ref/plan.ts examples/yayin.rqr saglik=1 temiz=1 onay=1
-// Lisans: GPL-3.0-or-later
+// SPDX-License-Identifier: GPL-3.0-or-later
 
 import { FACES, MOVES, apply, formatState, invariants, type State } from "./cube.ts";
 import { format, inverse, parse, type Node } from "./program.ts";
@@ -83,6 +83,12 @@ export function plan(src: string, obs: Record<string, number>) {
   console.log("Gözlemler (plan öncesi, merkezlerde):");
   for (const [n, o] of Object.entries(PROFILE.observations)) console.log(`  ${n.padEnd(7)} = ${s0[o.cell]}   ${o.what} (${o.tool})`);
 
+  const prep = [...new Set(fwd.filter((st) => st.fired).map((st) => st.m[0]))].filter((m) => PROFILE.moves[m].before);
+  if (prep.length) {
+    console.log("\nHazırlık (hamle değildir; ilgili adımdan ÖNCE yapılmazsa telafi çalışmaz):");
+    prep.forEach((m) => console.log(`  ${m}: ${PROFILE.moves[m].before}`));
+  }
+
   console.log("\nİleri:");
   fwd.forEach((st, i) => console.log(`  ${String(i + 1).padStart(2)}. ${st.fired ? "▶" : "·"} ${st.m.padEnd(3)} ${describe(st.m)}${st.cond ? `   [koşul: ${st.cond}${st.fired ? "" : " — tutmadı, atlandı"}]` : ""}`));
   for (const x of seals) {
@@ -97,13 +103,13 @@ export function plan(src: string, obs: Record<string, number>) {
   const gaps = [...new Set(fwd.filter((st) => st.fired && !PROFILE.moves[st.m[0]].inverseReady).map((st) => st.m[0]))];
   const back2start = s2.every((b, i) => b === s0[i]);
   const invOk = JSON.stringify(invariants(s1)) === JSON.stringify(invariants(s0));
-  console.log(`\nMühür (plan sonrası küp durumu):\n${glyphs(s1)}\n    ${formatState(s1)}`);
+  console.log(`\nPlan izi (plan sonrası küp durumu; benzersiz değildir):\n${glyphs(s1)}\n    ${formatState(s1)}`);
   console.log(`\nKontroller:`);
   console.log(`  ${invOk ? "✓" : "✗"} değişmezler korundu`);
   console.log(`  ${back2start ? "✓" : "✗"} plan + ters plan = başlangıç durumu`);
   console.log(`  ${gaps.length ? "✗" : "✓"} her ileri adımın telafi aracı var${gaps.length ? ` — eksik: ${gaps.map((g) => PROFILE.moves[g].inverse).join(", ")}` : ""}`);
   const ok = invOk && back2start && gaps.length === 0;
-  console.log(`\nKarar: ${ok ? "PLAN GÜVENLİ — tersi tam tanımlı" : "PLAN REDDEDİLDİ — Runix tersi olmayan eylem yapmaz"}`);
+  console.log(`\nKarar: ${ok ? "PLAN KABUL — her adımın tersi tanımlı" : "PLAN REDDEDİLDİ — telafi aracı eksik"}`);
   return ok;
 }
 
@@ -111,6 +117,8 @@ if (import.meta.main) {
   const [file, ...args] = process.argv.slice(2);
   if (!file) { console.error("Kullanım: bun ref/plan.ts <plan.rqr> [saglik=1 temiz=1 onay=1]"); process.exit(2); }
   const obs = Object.fromEntries(args.map((a) => { const [k, v] = a.split("="); return [k, Number(v)]; }));
+  const bad = args.find((a) => !/^(\w+)=[01]$/.test(a) || !PROFILE.observations[a.split("=")[0]]);
+  if (bad) { console.error(`Hata: geçersiz gözlem "${bad}"`); process.exit(2); }
   try { process.exit(plan(await Bun.file(file).text(), obs) ? 0 : 1); }
   catch (e) { console.error(`Hata: ${(e as Error).message}`); process.exit(2); }
 }

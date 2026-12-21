@@ -1,0 +1,19 @@
+name: verify
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun ref/verify.ts
+      - run: bun ref/atlas.ts
+      - name: Üretilen atlas dosyaları güncel mi?
+        run: git diff --exit-code atlas/
+      - run: bun ref/plan.ts examples/yayin.rqr saglik=1 temiz=1 onay=1
+      - name: Telafisi eksik plan reddedilmeli
+        run: |
+          code=0; bun ref/plan.ts examples/gunluk.rqr saglik=1 || code=$?
+          test "$code" -eq 1

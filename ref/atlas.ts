@@ -1,6 +1,6 @@
 // Raqur glif atlası: 70 kök (dış halka) × 2 kip (merkez biti) = 140 glif.
 //   bun ref/atlas.ts   → atlas/atlas.json + atlas/atlas.html
-// Lisans: GPL-3.0-or-later
+// SPDX-License-Identifier: GPL-3.0-or-later
 
 import { canonicalGlyph, mirrorGlyph, rotGlyph } from "./cube.ts";
 
@@ -53,11 +53,20 @@ if (import.meta.main) {
   const atlas = buildAtlas();
   const s = summarize(atlas);
 
-  // Yol haritasındaki sayıların yeniden doğrulanması
+  // Glif düzeyi (merkez dahil): yörüngeler, ayna ve tümleyen çiftleri
+  const glyphs = [...new Set(atlas.flatMap((r) => r.glyphs))];
+  const orbitOf = (g: number) => { const s = new Set<number>(); for (let i = 0; i < 4; i++, g = rotGlyph(g)) s.add(g); return s.size; };
+  const nOrbit = (n: number) => glyphs.filter((g) => orbitOf(g) === n).length;
+  const nPairs = (f: (g: number) => number) => glyphs.filter((g) => canonicalGlyph(f(g)) !== g).length / 2;
+
+  // Belgelerdeki sayıların yeniden doğrulanması
   const checks: [string, boolean][] = [
     ["70 kök", s.roots === 70],
     ["140 glif (70 × 2 kip)", s.glyphs === 140],
     ["kök yörüngeleri 4 / 6 / 60", s.orbit[1] === 4 && s.orbit[2] === 6 && s.orbit[4] === 60],
+    ["glif yörüngeleri 8 / 12 / 120", nOrbit(1) === 8 && nOrbit(2) === 12 && nOrbit(4) === 120],
+    ["38 ayna çifti, 70 tümleyen çifti (glif)", nPairs(mirrorGlyph) === 38 && nPairs((g) => g ^ FULL) === 70],
+    ["19 ayna, 32 tümleyen çifti, 6 öz-tümleyen (kök)", s.mirrorPairs === 19 && s.complementPairs === 32 && s.selfComplement === 6],
     ["her glifin tümleyeni kendisinden farklı", atlas.every((r) => r.glyphs.every((g) => canonicalGlyph(g ^ FULL) !== g))],
     ["ayna ve tümleyen ilişkileri simetrik", atlas.every((r) => {
       const m = atlas.find((x) => x.k === r.mirror)!, c = atlas.find((x) => x.k === r.complement)!;
