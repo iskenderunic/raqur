@@ -1,7 +1,7 @@
 # Raqur Specification
 
 **Version:** 0.1.0 (draft)
-**License:** CC BY-SA 4.0 (this document) · GPL-3.0-or-later (reference code)
+**License:** CC BY-SA 4.0 (this document) · AGPL-3.0-or-later (reference code)
 **Status:** Experimental. The geometry, glyph, order and invariant claims in this document are checked by `ref/verify.ts`.
 **Translation:** This is a translation of [SPEC.md](SPEC.md). The Turkish text is authoritative.
 

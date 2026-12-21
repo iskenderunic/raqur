@@ -1,6 +1,6 @@
 // Raqur glif atlası: 70 kök (dış halka) × 2 kip (merkez biti) = 140 glif.
 //   bun ref/atlas.ts   → atlas/atlas.json + atlas/atlas.html
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
 import { canonicalGlyph, mirrorGlyph, rotGlyph } from "./cube.ts";
 

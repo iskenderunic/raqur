@@ -51,7 +51,7 @@ bun ref/plan.ts examples/yayin.rqr saglik=1 temiz=1 onay=1   # eylem planı (kur
 
 | Kapsam | Lisans | Dosya |
 |---|---|---|
-| Kod (`ref/`, `profiles/`, `examples/`, `atlas/*.html`, `.github/`) | GPL-3.0-or-later | [LICENSE](LICENSE) |
+| Kod (`ref/`, `profiles/`, `examples/`, `atlas/*.html`, `.github/`) | AGPL-3.0-or-later | [LICENSE](LICENSE) |
 | Şartname, belgeler, glif verisi (`*.md`, `atlas/atlas.json`) ve ileride eklenecek sözlükler | CC BY-SA 4.0 | [LICENSE-CONTENT](LICENSE-CONTENT) |
 
 Copyright © 2026 Mustafa İskender ve Raqur katkıcıları.
@@ -85,4 +85,4 @@ bun ref/plan.ts examples/yayin.rqr saglik=1 temiz=1 onay=1   # action plan (dry 
 
 Only [Bun](https://bun.sh) is required. Program output and the atlas pages are in Turkish.
 
-**License:** code (`ref/`, `profiles/`, `examples/`, `atlas/*.html`, `.github/`) under GPL-3.0-or-later ([LICENSE](LICENSE)); specification, documents and glyph data (`*.md`, `atlas/atlas.json`) under CC BY-SA 4.0 ([LICENSE-CONTENT](LICENSE-CONTENT)). Copyright © 2026 Mustafa İskender and Raqur contributors. “Rubik's Cube” is a registered trademark; Raqur is not affiliated with it.
+**License:** code (`ref/`, `profiles/`, `examples/`, `atlas/*.html`, `.github/`) under AGPL-3.0-or-later ([LICENSE](LICENSE)); specification, documents and glyph data (`*.md`, `atlas/atlas.json`) under CC BY-SA 4.0 ([LICENSE-CONTENT](LICENSE-CONTENT)). Copyright © 2026 Mustafa İskender and Raqur contributors. “Rubik's Cube” is a registered trademark; Raqur is not affiliated with it.

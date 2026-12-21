@@ -1,5 +1,5 @@
 // Raqur referans çekirdeği — küp geometrisi, hamleler, glifler.
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
 export const FACES = ["U", "R", "F", "D", "L", "B"] as const;
 export type Face = (typeof FACES)[number];

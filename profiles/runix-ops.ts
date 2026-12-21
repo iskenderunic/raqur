@@ -1,7 +1,7 @@
 // Raqur eylem profili: runix-ops
 // Runix'in el katmanı (iskender-ops MCP) araçlarını Raqur hamlelerine eşler.
 // Taslak ve yalnızca kuru çalıştırma içindir: hiçbir araç çağrılmaz.
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
 export interface Action {
   tool: string;          // ileri eylem (iskender-ops aracı)

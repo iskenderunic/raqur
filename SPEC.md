@@ -1,7 +1,7 @@
 # Raqur Şartnamesi
 
 **Sürüm:** 0.1.0 (taslak)
-**Lisans:** CC BY-SA 4.0 (bu belge) · GPL-3.0-or-later (referans kod)
+**Lisans:** CC BY-SA 4.0 (bu belge) · AGPL-3.0-or-later (referans kod)
 **Durum:** Deneysel. Bu belgedeki geometri, glif, mertebe ve değişmez iddiaları `ref/verify.ts` ile doğrulanır.
 **Çeviri:** [English](SPEC.en.md). Asıl metin Türkçe olandır.
 

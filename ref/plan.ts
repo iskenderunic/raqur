@@ -1,6 +1,6 @@
 // Raqur planlayıcı: bir eylem profiliyle .rqr planını KURU çalıştırır (hiçbir araç çağrılmaz).
 //   bun ref/plan.ts examples/yayin.rqr saglik=1 temiz=1 onay=1
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
 import { FACES, MOVES, apply, formatState, invariants, type State } from "./cube.ts";
 import { format, inverse, parse, type Node } from "./program.ts";

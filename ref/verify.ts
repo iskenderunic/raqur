@@ -1,5 +1,5 @@
 // Şartnamedeki her sayısal iddiayı çalıştırarak doğrular.  bun ref/verify.ts
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: AGPL-3.0-or-later
 import { CUBIES, FACELETS, MOVES, apply, canonicalGlyph, rotGlyph, classOf, compose, invariants, isIdentity, support, type Perm, type State } from "./cube.ts";
 import { format, inverse, parse, run } from "./program.ts";
 

@@ -1,5 +1,5 @@
 // Raqur program katmanı — ayrıştırıcı, yorumlayıcı, ters alma.
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // Sözdizimi (bkz. spec §6–7):
 //   R U' F2            temel hamleler
